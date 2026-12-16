@@ -28,7 +28,7 @@ export const subjects = pgTable("subjects", {
 export const notes = pgTable(
 	"notes",
 	{
-		id: uuid("id").primaryKey().defaultRandom(),
+		id: uuid("id").primaryKey().notNull(),
 		title: text("title").notNull(),
 		description: text("description"),
 		original_filename: text("original_filename").notNull(),

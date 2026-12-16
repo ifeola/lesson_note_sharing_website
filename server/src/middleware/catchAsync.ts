@@ -6,10 +6,10 @@ type AsyncHandler = (
 	next: NextFunction,
 ) => Promise<void | Response>;
 
-const catchError = async (callback: AsyncHandler) => {
+const catchAsync = (callback: AsyncHandler) => {
 	return function (req: Request, res: Response, next: NextFunction) {
 		callback(req, res, next).catch((error) => next(error));
 	};
 };
 
-export default catchError;
+export default catchAsync;
