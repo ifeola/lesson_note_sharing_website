@@ -1,8 +1,11 @@
-import express, { type Express } from "express";
+import app from "./app.ts";
 
-const app: Express = express();
-const PORT = process.env.PORT || 5000;
+const runServer = () => {
+	const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-	console.log(`Server is listening on port: ${PORT}`);
-});
+	app.listen(PORT, () => {
+		console.log(`Server is listening on port: ${PORT}`);
+	});
+};
+
+runServer();
