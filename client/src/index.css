@@ -1,70 +1,283 @@
-:root {
-	/* Base colours (HSL channels, so alpha variants can reuse them) */
-	--primary: 192, 100%, 45%;
-	--secondary: 199, 100%, 45%;
-	--bg: 228, 28%, 7%;
-	--white: 0, 0%, 90%;
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+@import "./styles/inter.css";
 
-	--primary-color: hsl(var(--primary));
-	--accent-color: hsl(var(--secondary));
-	--bg-color: hsl(var(--bg));
-	--white-color: hsl(var(--white));
-	--text-color: hsl(0, 0%, 72%);
-	--content-bg: var(--bg-color);
-
-	/* Transparent */
-	--primary-transparent-2: hsla(var(--primary), 0.24);
-	--primary-transparent-3: hsla(var(--primary), 0.32);
-	--accent-transparent: hsla(var(--secondary), 0.24);
-	--accent-transparent-6: hsla(var(--secondary), 0.64);
-	--bg-transparent-5: hsla(var(--bg), 0.56);
-	--white-transparent: hsla(var(--white), 0.16);
-	--white-transparent-24: hsla(var(--white), 0.24);
-
-	--inter-variable:
-		InterVariable, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-		Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
-
-	/* Type scale: desktop */
-	--h1-fz: 8rem;
-	--h2-fz: 4.8rem;
-	--h3-fz: 3.2rem;
-	--h4-fz: 2rem;
-	--body-copy: 1.6rem;
-	--link-fz: 1.4rem;
-	--subtext-fz: 1.4rem;
-
-	/* Type scale: mobile */
-	--h1-mobile-fz: 4.2rem;
-	--h2-mobile-fz: 3.2rem;
-	--h3-mobile-fz: 2.4rem;
-	--h4-mobile-fz: 1.6rem;
-	--body-mobile-copy: 1.4rem;
-	--link-mobile-fz: 1.4rem;
-	--subtext-mobile-fz: 1.2rem;
-
-	--transition-duration: 250ms;
-	--transition-timing: ease;
-	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-	--ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-
-	/* Spacing scale: one place to tune the vertical rhythm */
-	--space-section: 6.4rem;
-	--space-block: 3.2rem;
-}
+@custom-variant dark (&: is(.dark *));
 
 *,
 *::after,
 *::before {
 	box-sizing: border-box;
-	margin: 0;
-	padding: 0;
 }
 
-@font-face {
-	font-family: "InterVariable";
-	src: url("../public/fonts/InterVariable.woff2") format("woff2");
-	font-weight: 100 900;
-	font-style: normal;
-	font-display: swap;
+/* ---------- shadcn-style runtime tokens ---------- */
+:root {
+	--background: oklch(1 0 0);
+	--foreground: oklch(0.145 0 0);
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(0.145 0 0);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.145 0 0);
+	--primary: oklch(0.205 0 0);
+	--primary-foreground: oklch(0.985 0 0);
+	--secondary: oklch(0.97 0 0);
+	--secondary-foreground: oklch(0.205 0 0);
+	--muted: oklch(0.97 0 0);
+	--muted-foreground: oklch(0.556 0 0);
+	--accent: oklch(0.97 0 0);
+	--accent-foreground: oklch(0.205 0 0);
+	--destructive: oklch(0.577 0.245 27.325);
+	--border: oklch(0.922 0 0);
+	--input: oklch(0.922 0 0);
+	--ring: oklch(0.708 0 0);
+	--chart-1: oklch(0.87 0 0);
+	--chart-2: oklch(0.556 0 0);
+	--chart-3: oklch(0.439 0 0);
+	--chart-4: oklch(0.371 0 0);
+	--chart-5: oklch(0.269 0 0);
+	--radius: 0.625rem;
+	--sidebar: oklch(0.985 0 0);
+	--sidebar-foreground: oklch(0.145 0 0);
+	--sidebar-primary: oklch(0.205 0 0);
+	--sidebar-primary-foreground: oklch(0.985 0 0);
+	--sidebar-accent: oklch(0.97 0 0);
+	--sidebar-accent-foreground: oklch(0.205 0 0);
+	--sidebar-border: oklch(0.922 0 0);
+	--sidebar-ring: oklch(0.708 0 0);
+}
+
+/* ---------- map runtime tokens to Tailwind utilities ---------- */
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
+	--color-sidebar: var(--sidebar);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-ring: var(--sidebar-ring);
+
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ---------- brand tokens (static) ---------- */
+@theme {
+	/* Colours. Alpha works via modifiers: bg-surface/56, border-snow/16 */
+	--color-surface: hsl(228 28% 7%);
+	--color-snow: hsl(0 0% 90%);
+	--color-body: hsl(0 0% 72%);
+
+	/* Font */
+	--font-inter:
+		InterVariable, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+		Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+
+	/* Type scale: desktop */
+	--text-h1: 8rem;
+	--text-h2: 4.8rem;
+	--text-h3: 3.2rem;
+	--text-h4: 2rem;
+	--text-copy: 1.6rem;
+	--text-link: 1.4rem;
+	--text-subtext: 1.4rem;
+
+	/* Type scale: mobile */
+	--text-h1-mobile: 4.2rem;
+	--text-h2-mobile: 3.2rem;
+	--text-h3-mobile: 2.4rem;
+	--text-h4-mobile: 1.6rem;
+	--text-copy-mobile: 1.4rem;
+	--text-link-mobile: 1.4rem;
+	--text-subtext-mobile: 1.2rem;
+
+	/* Motion */
+	--default-transition-duration: 250ms;
+	--default-transition-timing-function: ease;
+	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+	/* Vertical rhythm: py-section, mt-block, gap-block ... */
+	--spacing-section: 6.4rem;
+	--spacing-block: 3.2rem;
+}
+
+/* ---------- responsive type utilities (mobile-first) ---------- */
+@utility text-h1 {
+	font-size: var(--text-h1-mobile);
+	@media (width >= 48rem) {
+		font-size: var(--text-h1);
+	}
+}
+@utility text-h2 {
+	font-size: var(--text-h2-mobile);
+	@media (width >= 48rem) {
+		font-size: var(--text-h2);
+	}
+}
+@utility text-h3 {
+	font-size: var(--text-h3-mobile);
+	@media (width >= 48rem) {
+		font-size: var(--text-h3);
+	}
+}
+@utility text-h4 {
+	font-size: var(--text-h4-mobile);
+	@media (width >= 48rem) {
+		font-size: var(--text-h4);
+	}
+}
+@utility text-copy {
+	font-size: var(--text-copy-mobile);
+	@media (width >= 48rem) {
+		font-size: var(--text-copy);
+	}
+}
+@utility text-link {
+	font-size: var(--text-link-mobile);
+	@media (width >= 48rem) {
+		font-size: var(--text-link);
+	}
+}
+@utility text-subtext {
+	font-size: var(--text-subtext-mobile);
+	@media (width >= 48rem) {
+		font-size: var(--text-subtext);
+	}
+}
+
+/* ---------- base ---------- */
+@layer base {
+	html {
+		font-size: 62.5%;
+	} /* needed for your rem values (1.6rem = 16px) */
+	body {
+		@apply bg-surface font-inter text-body text-copy;
+	}
+}
+
+@theme inline {
+	--font-sans: "InterVariable", sans-serif;
+	--font-heading: var(--font-sans);
+	--color-sidebar-ring: var(--sidebar-ring);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar: var(--sidebar);
+	--color-chart-5: var(--chart-5);
+	--color-chart-4: var(--chart-4);
+	--color-chart-3: var(--chart-3);
+	--color-chart-2: var(--chart-2);
+	--color-chart-1: var(--chart-1);
+	--color-ring: var(--ring);
+	--color-input: var(--input);
+	--color-border: var(--border);
+	--color-destructive: var(--destructive);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-accent: var(--accent);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-muted: var(--muted);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-secondary: var(--secondary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-primary: var(--primary);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-popover: var(--popover);
+	--color-card-foreground: var(--card-foreground);
+	--color-card: var(--card);
+	--color-foreground: var(--foreground);
+	--color-background: var(--background);
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.4);
+	--radius-2xl: calc(var(--radius) * 1.8);
+	--radius-3xl: calc(var(--radius) * 2.2);
+	--radius-4xl: calc(var(--radius) * 2.6);
+}
+
+.dark {
+	--background: oklch(0.145 0 0);
+	--foreground: oklch(0.985 0 0);
+	--card: oklch(0.205 0 0);
+	--card-foreground: oklch(0.985 0 0);
+	--popover: oklch(0.205 0 0);
+	--popover-foreground: oklch(0.985 0 0);
+	--primary: oklch(0.922 0 0);
+	--primary-foreground: oklch(0.205 0 0);
+	--secondary: oklch(0.269 0 0);
+	--secondary-foreground: oklch(0.985 0 0);
+	--muted: oklch(0.269 0 0);
+	--muted-foreground: oklch(0.708 0 0);
+	--accent: oklch(0.269 0 0);
+	--accent-foreground: oklch(0.985 0 0);
+	--destructive: oklch(0.704 0.191 22.216);
+	--border: oklch(1 0 0 / 10%);
+	--input: oklch(1 0 0 / 15%);
+	--ring: oklch(0.556 0 0);
+	--chart-1: oklch(0.87 0 0);
+	--chart-2: oklch(0.556 0 0);
+	--chart-3: oklch(0.439 0 0);
+	--chart-4: oklch(0.371 0 0);
+	--chart-5: oklch(0.269 0 0);
+	--sidebar: oklch(0.205 0 0);
+	--sidebar-foreground: oklch(0.985 0 0);
+	--sidebar-primary: oklch(0.488 0.243 264.376);
+	--sidebar-primary-foreground: oklch(0.985 0 0);
+	--sidebar-accent: oklch(0.269 0 0);
+	--sidebar-accent-foreground: oklch(0.985 0 0);
+	--sidebar-border: oklch(1 0 0 / 10%);
+	--sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	body {
+		@apply bg-background text-foreground;
+	}
+	html {
+		@apply font-sans;
+	}
+
+	svg,
+	img {
+		max-width: 100%;
+		display: block;
+	}
+
+	svg {
+		@apply size-6;
+	}
 }
