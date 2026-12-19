@@ -2,7 +2,7 @@ import Navigation from "./Navigation";
 
 const Header = () => {
 	return (
-		<header className="w-full border-b border-accent flex justify-center items-center h-20 fixed top-0 left-0 backdrop-blur-2xl bg-background px-4">
+		<header className="w-full border-b-2 border-primary flex justify-center items-center h-20 fixed top-0 left-0 backdrop-blur-2xl bg-background px-4 z-10 ">
 			<div className="md:w-11/12 w-full">
 				<Navigation />
 			</div>

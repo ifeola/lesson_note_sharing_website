@@ -12,6 +12,8 @@ import {
 } from "@/components/ui/card";
 import { ArrowDown, SearchIcon } from "lucide-react";
 import { Link } from "react-router";
+import Retro from "@/components/Retro";
+import Badge from "@/components/Badge";
 
 const HomePage = () => {
 	const classes = [
@@ -55,22 +57,27 @@ const HomePage = () => {
 
 	return (
 		<div>
-			<section className="mt-20">
-				<div className="pt-8">
-					<h1 className="text-h1-mobile leading-tight font-bold">
-						Student Notes Hub
-					</h1>
-					<p className="text-copy-mobile">
-						Free lesson notes. Pick your class and download.
-					</p>
-				</div>
+			<section className="pt-28">
+				<Retro className="border-primary bg-primary p-2">
+					<div className="border border-secondary/40 rounded-sm px-10 py-6">
+						<div className="">
+							<Badge content={"lesson library"} className="text-secondary/60" />
+							<h1 className="text-h1-mobile md:text-h1 text-background">
+								Student Notes Hub
+							</h1>
+							<p className="text-copy-mobile md:text-copy text-background">
+								Free lesson notes. Pick your class and download.
+							</p>
+						</div>
 
-				<InputGroup className="my-8">
-					<InputGroupInput placeholder="Search..." className="text-4xl" />
-					<InputGroupAddon>
-						<SearchIcon className="size-6" />
-					</InputGroupAddon>
-				</InputGroup>
+						<InputGroup className="mt-8 bg-background">
+							<InputGroupInput placeholder="Search..." className="text-4xl" />
+							<InputGroupAddon>
+								<SearchIcon className="size-6" />
+							</InputGroupAddon>
+						</InputGroup>
+					</div>
+				</Retro>
 
 				<section>
 					<div>
@@ -79,7 +86,7 @@ const HomePage = () => {
 							{classes.map((cls) => {
 								return (
 									<Link key={cls.id} to={cls.to}>
-										<Card>
+										<Card className="retro retro-art">
 											<CardHeader className="flex items-center justify-between">
 												<CardTitle className="uppercase">{cls.type}</CardTitle>
 												<CardAction>

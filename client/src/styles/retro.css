@@ -1,0 +1,143 @@
+/* =========================================================
+   Retro card art, matching the Lesson Library hero banners:
+   fine dot grid fading in from the right, orbit rings, sparkles.
+   Paste at the end of index.css, or save as styles/retro.css and
+   add:  @import "./styles/retro.css";  after the Tailwind imports.
+   ========================================================= */
+
+:root {
+	--retro-ink: var(--color-forest); /* dot + ring colour */
+	--retro-dot-gap: 9px;
+	--retro-dot-size: 1px;
+	--retro-dot-opacity: 0.16; /* cards */
+	--retro-dot-opacity-hero: 0.3; /* heroes */
+	--retro-ring: color-mix(in oklab, var(--retro-ink) 28%, transparent);
+	/* 4-point sparkle, rust. Swapped to gold on dark heroes below */
+	--retro-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%239b4a3a' d='M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z'/%3E%3C/svg%3E");
+}
+
+@layer components {
+	[data-slot="card"]:not(.no-retro),
+	.panel:not(.no-retro),
+	.hero:not(.no-retro),
+	.retro {
+		position: relative;
+		isolation: isolate; /* art sits above the card colour, below content */
+	}
+
+	/* Layer 1: the dot grid (cards and heroes) */
+	[data-slot="card"]:not(.no-retro)::before,
+	.panel:not(.no-retro)::before,
+	.hero:not(.no-retro)::before,
+	.retro::before {
+		content: "";
+		position: absolute;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		width: 50%;
+		z-index: -1;
+		border-radius: inherit;
+		pointer-events: none;
+		opacity: var(--retro-dot-opacity);
+		background-image: radial-gradient(
+			var(--retro-ink) var(--retro-dot-size),
+			transparent calc(var(--retro-dot-size) + 0.5px)
+		);
+		background-size: var(--retro-dot-gap) var(--retro-dot-gap);
+		-webkit-mask-image: linear-gradient(to left, #000 40%, transparent 100%);
+		mask-image: linear-gradient(to left, #000 40%, transparent 100%);
+	}
+
+	/* Layer 2: heroes (and .retro-art) add rings + sparkles around the illustration */
+	.hero:not(.no-retro)::before,
+	.retro-art::before {
+		width: 55%;
+		inset-block: 0.75rem;
+		right: 0.75rem;
+		opacity: 1; /* opacity handled per layer via colour mix below */
+		background-image:
+			var(--retro-star), var(--retro-star),
+			radial-gradient(
+				circle at 58% 50%,
+				transparent 0 7.5rem,
+				var(--retro-ring) 7.5rem 7.55rem,
+				transparent 7.55rem
+			),
+			radial-gradient(
+				circle at 58% 50%,
+				transparent 0 9.5rem,
+				var(--retro-ring) 9.5rem 9.55rem,
+				transparent 9.55rem
+			),
+			radial-gradient(
+				color-mix(
+						in oklab,
+						var(--retro-ink) calc(var(--retro-dot-opacity-hero) * 100%),
+						transparent
+					)
+					var(--retro-dot-size),
+				transparent calc(var(--retro-dot-size) + 0.5px)
+			);
+		background-size:
+			1.4rem 1.4rem,
+			1rem 1rem,
+			100% 100%,
+			100% 100%,
+			var(--retro-dot-gap) var(--retro-dot-gap);
+		background-position:
+			22% 20%,
+			94% 16%,
+			0 0,
+			0 0,
+			0 0;
+		background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+	}
+
+	/* Small screens: no rings, keep the dots */
+	@media (width < 48rem) {
+		.hero:not(.no-retro)::before,
+		.retro-art::before {
+			width: 100%;
+			background-image:
+				var(--retro-star),
+				radial-gradient(
+					color-mix(
+							in oklab,
+							var(--retro-ink) calc(var(--retro-dot-opacity-hero) * 60%),
+							transparent
+						)
+						var(--retro-dot-size),
+					transparent calc(var(--retro-dot-size) + 0.5px)
+				);
+			background-size:
+				1rem 1rem,
+				var(--retro-dot-gap) var(--retro-dot-gap);
+			background-position:
+				92% 12%,
+				0 0;
+			background-repeat: no-repeat, repeat;
+		}
+	}
+
+	/* Dark green hero: cream dots/rings, gold sparkles */
+	.hero.text-cream,
+	.retro.text-cream {
+		--retro-ink: var(--color-cream);
+		--retro-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f3d27f' d='M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z'/%3E%3C/svg%3E");
+	}
+
+	/* Terracotta hero: brown dots */
+	.hero.bg-terracotta {
+		--retro-ink: var(--color-brown);
+	}
+}
+
+/* Mirror the art to the left side: add retro-flip to a card/hero */
+@utility retro-flip {
+	&::before {
+		right: auto;
+		left: 0.75rem;
+		transform: scaleX(-1);
+	}
+}

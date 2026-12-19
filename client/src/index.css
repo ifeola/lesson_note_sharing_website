@@ -1,10 +1,12 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/inter";
 @import "./styles/inter.css";
+/* @import "./styles/retro.css"; */
 
-@custom-variant dark (&: is(.dark *));
+@custom-variant dark (&:is(.dark *));
 
 *,
 *::after,
@@ -12,44 +14,93 @@
 	box-sizing: border-box;
 }
 
-/* ---------- shadcn-style runtime tokens ---------- */
-:root {
-	--background: oklch(1 0 0);
-	--foreground: oklch(0.145 0 0);
-	--card: oklch(1 0 0);
-	--card-foreground: oklch(0.145 0 0);
-	--popover: oklch(1 0 0);
-	--popover-foreground: oklch(0.145 0 0);
-	--primary: oklch(0.205 0 0);
-	--primary-foreground: oklch(0.985 0 0);
-	--secondary: oklch(0.97 0 0);
-	--secondary-foreground: oklch(0.205 0 0);
-	--muted: oklch(0.97 0 0);
-	--muted-foreground: oklch(0.556 0 0);
-	--accent: oklch(0.97 0 0);
-	--accent-foreground: oklch(0.205 0 0);
-	--destructive: oklch(0.577 0.245 27.325);
-	--border: oklch(0.922 0 0);
-	--input: oklch(0.922 0 0);
-	--ring: oklch(0.708 0 0);
-	--chart-1: oklch(0.87 0 0);
-	--chart-2: oklch(0.556 0 0);
-	--chart-3: oklch(0.439 0 0);
-	--chart-4: oklch(0.371 0 0);
-	--chart-5: oklch(0.269 0 0);
-	--radius: 0.625rem;
-	--sidebar: oklch(0.985 0 0);
-	--sidebar-foreground: oklch(0.145 0 0);
-	--sidebar-primary: oklch(0.205 0 0);
-	--sidebar-primary-foreground: oklch(0.985 0 0);
-	--sidebar-accent: oklch(0.97 0 0);
-	--sidebar-accent-foreground: oklch(0.205 0 0);
-	--sidebar-border: oklch(0.922 0 0);
-	--sidebar-ring: oklch(0.708 0 0);
+/* =========================================================
+   1. Brand palette (static, so every colour is always emitted)
+   Usage: bg-cream, text-forest, bg-sage text-sage-ink, border-forest/40
+   ========================================================= */
+@theme static {
+	/* Surfaces */
+	--color-sand: #f7efdd; /* page background */
+	--color-cream: #fff8e8; /* header, cards, inputs */
+	--color-sand-deep: #eee2c6; /* table header */
+	--color-dropzone: #f3e6c7; /* upload dropzone */
+
+	/* Ink */
+	--color-forest: #21443c; /* text, borders, shadows, footer, primary buttons */
+	--color-brown: #4b2a20; /* heading on terracotta hero */
+	--color-brown-muted: #6b5a3e; /* secondary text, mono meta */
+	--color-line: #a8946f; /* input / dashed borders */
+
+	/* Accents + their matching "ink" for text on top */
+	--color-gold: #f3d27f;
+	--color-gold-ink: #6b4a1e;
+	--color-gold-deep: #dcae4f; /* footer top rule */
+	--color-tan: #ecd197; /* subject hero */
+	--color-terracotta: #e8a68b;
+	--color-terracotta-ink: #8e3a2c;
+	--color-rust: #9b4a3a; /* illustration, links */
+	--color-sage: #d7e1c6;
+	--color-sage-ink: #4a5a2e;
+	--color-blush: #efd4c6;
+	--color-blush-ink: #6b3f2a;
+	--color-mist: #cddcd6;
+	--color-mist-ink: #2e5a52;
+	--color-mauve: #e6ced7;
+	--color-mauve-ink: #7a3b50;
+	--color-danger: #8e2f25;
+
+	/* Hard offset shadows: shadow-hard-sm / shadow-hard / shadow-hard-lg */
+	--shadow-hard-sm: 3px 3px 0 0 var(--color-forest);
+	--shadow-hard: 5px 5px 0 0 var(--color-forest);
+	--shadow-hard-lg: 8px 8px 0 0 var(--color-forest);
 }
 
-/* ---------- map runtime tokens to Tailwind utilities ---------- */
+/* =========================================================
+   2. shadcn runtime tokens (light only, matches the designs)
+   ========================================================= */
+:root {
+	--background: var(--color-sand);
+	--foreground: var(--color-forest);
+	--card: var(--color-cream);
+	--card-foreground: var(--color-forest);
+	--popover: var(--color-cream);
+	--popover-foreground: var(--color-forest);
+	--primary: var(--color-forest);
+	--primary-foreground: var(--color-cream);
+	--secondary: var(--color-gold);
+	--secondary-foreground: var(--color-forest);
+	--muted: var(--color-sand-deep);
+	--muted-foreground: var(--color-brown-muted);
+	--accent: var(--color-sage);
+	--accent-foreground: var(--color-forest);
+	--destructive: var(--color-danger);
+	--border: var(--color-forest);
+	--input: var(--color-line);
+	--ring: var(--color-gold-deep);
+	--chart-1: var(--color-forest);
+	--chart-2: var(--color-terracotta);
+	--chart-3: var(--color-gold);
+	--chart-4: var(--color-sage);
+	--chart-5: var(--color-mauve);
+	--radius: 0.5rem;
+	--sidebar: var(--color-cream);
+	--sidebar-foreground: var(--color-forest);
+	--sidebar-primary: var(--color-forest);
+	--sidebar-primary-foreground: var(--color-cream);
+	--sidebar-accent: var(--color-gold);
+	--sidebar-accent-foreground: var(--color-forest);
+	--sidebar-border: var(--color-forest);
+	--sidebar-ring: var(--color-gold-deep);
+}
+
+/* =========================================================
+   3. Map tokens to utilities
+   ========================================================= */
 @theme inline {
+	--font-sans: "InterVariable", system-ui, sans-serif;
+	--font-heading: "Fraunces", Georgia, "Times New Roman", serif;
+	--font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
 	--color-card: var(--card);
@@ -82,54 +133,49 @@
 	--color-sidebar-border: var(--sidebar-border);
 	--color-sidebar-ring: var(--sidebar-ring);
 
-	--radius-sm: calc(var(--radius) - 4px);
-	--radius-md: calc(var(--radius) - 2px);
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
 	--radius-lg: var(--radius);
-	--radius-xl: calc(var(--radius) + 4px);
+	--radius-xl: calc(var(--radius) * 1.4);
+	--radius-2xl: calc(var(--radius) * 1.8);
+	--radius-3xl: calc(var(--radius) * 2.2);
+	--radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* ---------- brand tokens (static) ---------- */
+/* =========================================================
+   4. Type scale, motion, rhythm (standard 16px rem)
+   ========================================================= */
 @theme {
-	/* Colours. Alpha works via modifiers: bg-surface/56, border-snow/16 */
-	--color-surface: hsl(228 28% 7%);
-	--color-snow: hsl(0 0% 90%);
-	--color-body: hsl(0 0% 72%);
+	/* Desktop */
+	--text-h1: 5rem;
+	--text-h2: 3rem;
+	--text-h3: 2rem;
+	--text-h4: 1.25rem;
+	--text-copy: 1rem;
+	--text-link: 0.875rem;
+	--text-subtext: 0.875rem;
 
-	/* Font */
-	--font-inter:
-		InterVariable, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-		Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
-
-	/* Type scale: desktop */
-	--text-h1: 8rem;
-	--text-h2: 4.8rem;
-	--text-h3: 3.2rem;
-	--text-h4: 2rem;
-	--text-copy: 1.6rem;
-	--text-link: 1.4rem;
-	--text-subtext: 1.4rem;
-
-	/* Type scale: mobile */
-	--text-h1-mobile: 4.2rem;
-	--text-h2-mobile: 3.2rem;
-	--text-h3-mobile: 2.4rem;
-	--text-h4-mobile: 1.6rem;
-	--text-copy-mobile: 1.4rem;
-	--text-link-mobile: 1.4rem;
-	--text-subtext-mobile: 1.2rem;
+	/* Mobile */
+	--text-h1-mobile: 2.625rem;
+	--text-h2-mobile: 2rem;
+	--text-h3-mobile: 1.5rem;
+	--text-h4-mobile: 1rem;
+	--text-copy-mobile: 0.875rem;
+	--text-link-mobile: 0.875rem;
+	--text-subtext-mobile: 0.75rem;
 
 	/* Motion */
-	--default-transition-duration: 250ms;
+	--default-transition-duration: 200ms;
 	--default-transition-timing-function: ease;
 	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 	--ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 
-	/* Vertical rhythm: py-section, mt-block, gap-block ... */
-	--spacing-section: 6.4rem;
-	--spacing-block: 3.2rem;
+	/* Vertical rhythm: py-section, gap-block ... */
+	--spacing-section: 4rem;
+	--spacing-block: 2rem;
 }
 
-/* ---------- responsive type utilities (mobile-first) ---------- */
+/* Responsive type utilities (mobile-first, switch at md) */
 @utility text-h1 {
 	font-size: var(--text-h1-mobile);
 	@media (width >= 48rem) {
@@ -173,102 +219,97 @@
 	}
 }
 
-/* ---------- base ---------- */
-@layer base {
-	html {
-		font-size: 62.5%;
-	} /* needed for your rem values (1.6rem = 16px) */
-	body {
-		@apply bg-surface font-inter text-body text-copy;
+/* =========================================================
+   5. Design-specific utilities
+   ========================================================= */
+
+/* Mono uppercase label: "TEACHER AREA", "JUNIOR", "NOTE TITLE" */
+@utility eyebrow {
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+/* Mono meta text: "128 downloads", "Up to 5 MB", "PDF · 480 KB" */
+@utility meta {
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	color: var(--color-brown-muted);
+}
+
+/* Outlined card with hard shadow (Note details, Latest notes, table) */
+@utility panel {
+	background: var(--color-card);
+	border: 1.5px solid var(--color-forest);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-hard);
+}
+
+/* Hero banner with inset frame. Set bg + text colour per page:
+   hero bg-forest text-cream | hero bg-terracotta text-brown | hero bg-tan text-forest */
+@utility hero {
+	position: relative;
+	overflow: hidden;
+	border: 1.5px solid var(--color-forest);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-hard-lg);
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0.75rem;
+		border: 1px solid color-mix(in oklab, currentColor 35%, transparent);
+		border-radius: calc(var(--radius-lg) - 2px);
+		pointer-events: none;
 	}
 }
 
-@theme inline {
-	--font-sans: "InterVariable", sans-serif;
-	--font-heading: var(--font-sans);
-	--color-sidebar-ring: var(--sidebar-ring);
-	--color-sidebar-border: var(--sidebar-border);
-	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-	--color-sidebar-accent: var(--sidebar-accent);
-	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-	--color-sidebar-primary: var(--sidebar-primary);
-	--color-sidebar-foreground: var(--sidebar-foreground);
-	--color-sidebar: var(--sidebar);
-	--color-chart-5: var(--chart-5);
-	--color-chart-4: var(--chart-4);
-	--color-chart-3: var(--chart-3);
-	--color-chart-2: var(--chart-2);
-	--color-chart-1: var(--chart-1);
-	--color-ring: var(--ring);
-	--color-input: var(--input);
-	--color-border: var(--border);
-	--color-destructive: var(--destructive);
-	--color-accent-foreground: var(--accent-foreground);
-	--color-accent: var(--accent);
-	--color-muted-foreground: var(--muted-foreground);
-	--color-muted: var(--muted);
-	--color-secondary-foreground: var(--secondary-foreground);
-	--color-secondary: var(--secondary);
-	--color-primary-foreground: var(--primary-foreground);
-	--color-primary: var(--primary);
-	--color-popover-foreground: var(--popover-foreground);
-	--color-popover: var(--popover);
-	--color-card-foreground: var(--card-foreground);
-	--color-card: var(--card);
-	--color-foreground: var(--foreground);
-	--color-background: var(--background);
-	--radius-sm: calc(var(--radius) * 0.6);
-	--radius-md: calc(var(--radius) * 0.8);
-	--radius-lg: var(--radius);
-	--radius-xl: calc(var(--radius) * 1.4);
-	--radius-2xl: calc(var(--radius) * 1.8);
-	--radius-3xl: calc(var(--radius) * 2.2);
-	--radius-4xl: calc(var(--radius) * 2.6);
+/* Dotted texture behind hero illustrations */
+@utility bg-dots {
+	background-image: radial-gradient(
+		color-mix(in oklab, currentColor 30%, transparent) 1px,
+		transparent 1px
+	);
+	background-size: 12px 12px;
 }
 
-.dark {
-	--background: oklch(0.145 0 0);
-	--foreground: oklch(0.985 0 0);
-	--card: oklch(0.205 0 0);
-	--card-foreground: oklch(0.985 0 0);
-	--popover: oklch(0.205 0 0);
-	--popover-foreground: oklch(0.985 0 0);
-	--primary: oklch(0.922 0 0);
-	--primary-foreground: oklch(0.205 0 0);
-	--secondary: oklch(0.269 0 0);
-	--secondary-foreground: oklch(0.985 0 0);
-	--muted: oklch(0.269 0 0);
-	--muted-foreground: oklch(0.708 0 0);
-	--accent: oklch(0.269 0 0);
-	--accent-foreground: oklch(0.985 0 0);
-	--destructive: oklch(0.704 0.191 22.216);
-	--border: oklch(1 0 0 / 10%);
-	--input: oklch(1 0 0 / 15%);
-	--ring: oklch(0.556 0 0);
-	--chart-1: oklch(0.87 0 0);
-	--chart-2: oklch(0.556 0 0);
-	--chart-3: oklch(0.439 0 0);
-	--chart-4: oklch(0.371 0 0);
-	--chart-5: oklch(0.269 0 0);
-	--sidebar: oklch(0.205 0 0);
-	--sidebar-foreground: oklch(0.985 0 0);
-	--sidebar-primary: oklch(0.488 0.243 264.376);
-	--sidebar-primary-foreground: oklch(0.985 0 0);
-	--sidebar-accent: oklch(0.269 0 0);
-	--sidebar-accent-foreground: oklch(0.985 0 0);
-	--sidebar-border: oklch(1 0 0 / 10%);
-	--sidebar-ring: oklch(0.556 0 0);
+/* Dashed upload dropzone */
+@utility dropzone {
+	background: var(--color-dropzone);
+	border: 1.5px dashed var(--color-line);
+	border-radius: var(--radius-lg);
 }
 
+/* Button/chip that "presses" into its shadow. Pair with shadow-hard-sm */
+@utility pressable {
+	border: 1.5px solid var(--color-forest);
+	border-radius: var(--radius-md);
+	transition-property: translate, box-shadow;
+	&:hover {
+		translate: -1px -1px;
+		box-shadow: 4px 4px 0 0 var(--color-forest);
+	}
+	&:active {
+		translate: 3px 3px;
+		box-shadow: 0 0 0 0 var(--color-forest);
+	}
+}
+
+/* =========================================================
+   6. Base
+   ========================================================= */
 @layer base {
 	* {
 		@apply border-border outline-ring/50;
 	}
-	body {
-		@apply bg-background text-foreground;
-	}
+
 	html {
 		@apply font-sans;
+	}
+
+	body {
+		@apply bg-background text-foreground text-copy antialiased;
 	}
 
 	svg,
@@ -279,5 +320,33 @@
 
 	svg {
 		@apply size-6;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		@apply font-heading font-extrabold tracking-tight text-balance;
+		line-height: 1.05;
+	}
+
+	h1 {
+		@apply text-h1;
+	}
+	h2 {
+		@apply text-h2;
+	}
+	h3 {
+		@apply text-h3;
+	}
+	h4 {
+		@apply text-h4;
+	}
+
+	::placeholder {
+		color: var(--color-brown-muted);
+		opacity: 0.75;
 	}
 }
