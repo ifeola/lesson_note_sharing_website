@@ -5,6 +5,9 @@ import type { Request, Response, NextFunction } from "express";
 import { db } from "../database/db.ts";
 import { notes } from "../database/schema.ts";
 import path from "node:path";
+import { eq } from "drizzle-orm";
+import { DownloadError, NotFoundError } from "../utils/CustomError.ts";
+import { NOTES_DIR } from "../config/upload.ts";
 
 const ALLOWED: Record<string, string> = {
 	"application/pdf": ".pdf",
@@ -14,7 +17,7 @@ const ALLOWED: Record<string, string> = {
 
 const storage = multer.diskStorage({
 	destination: (req, file, cb) => {
-		cb(null, "/home/aabayomi/notes/");
+		cb(null, NOTES_DIR);
 	},
 	filename: (req, file, cb) => {
 		cb(null, `${randomUUID()}${ALLOWED[file.mimetype]}`);
@@ -70,4 +73,45 @@ const uploadFile = async (req: Request, res: Response, next: NextFunction) => {
 	}
 };
 
-export { upload, uploadFile };
+const getFile = async (req: Request, res: Response, next: NextFunction) => {
+	const id = req.params.id as string;
+
+	const [rows] = await db.select().from(notes).where(eq(notes.id, id));
+	if (!rows) {
+		return next(new NotFoundError("Note not found."));
+	}
+
+	res.set({
+		"Content-Type": rows.file_type,
+		"Content-Disposition": `attachment; filename="${rows.filename}"`,
+	});
+	res.send(rows);
+};
+
+const getFiles = async (req: Request, res: Response, next: NextFunction) => {};
+
+const downloadFile = async (
+	req: Request,
+	res: Response,
+	next: NextFunction,
+) => {
+	const id = req.params.id as string;
+
+	const [note] = await db
+		.select({
+			filename: notes.filename,
+			original_filename: notes.original_filename,
+		})
+		.from(notes)
+		.where(eq(notes.id, id));
+	if (!note) {
+		return next(new NotFoundError("Note not found."));
+	}
+
+	const file_path = path.join(NOTES_DIR, note.filename);
+	res.download(file_path, note.original_filename, (err) => {
+		if (err && !res.headersSent) next(new DownloadError());
+	});
+};
+
+export { upload, uploadFile, getFile, getFiles, downloadFile };

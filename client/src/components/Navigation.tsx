@@ -27,9 +27,9 @@ const Navigation = () => {
 			<Link to="/" className="flex items-center gap-2">
 				<div
 					className={
-						"size-12 panel text-primary grid place-items-center bg-secondary"
+						"size-9 md:size-12 panel text-primary grid place-items-center bg-secondary"
 					}>
-					<BookOpen className="size-8" />
+					<BookOpen className="size-6" />
 				</div>
 				<h4 className="text-h4-mobile md:text-h4 font-bold">Lesson Library</h4>
 			</Link>
@@ -48,8 +48,9 @@ const Navigation = () => {
 				})}
 			</ul>
 			<Button
+				size={"icon-lg"}
 				variant={"outline"}
-				className="rounded-sm size-12 cursor-pointer md:hidden">
+				className="rounded-sm size-9 md:size-12 cursor-pointer md:hidden grid place-items-center">
 				<Menu className="size-6" />
 			</Button>
 		</nav>

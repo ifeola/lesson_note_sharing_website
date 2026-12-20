@@ -57,7 +57,7 @@ const HomePage = () => {
 	];
 
 	return (
-		<div className="pt-28">
+		<div className="pt-24">
 			<section>
 				<div className="hero bg-primary p-2">
 					<div className="border border-secondary/40 rounded-sm p-4 md:px-10 md:py-6 grid grid-cols-1 md:grid-cols-2 items-center gap-2">
@@ -118,7 +118,7 @@ const HomePage = () => {
 				</div>
 			</section>
 
-			<section className="mt-section">
+			<section className="my-section">
 				<div>
 					<h3 className="text-h3-mobile md:text-h3 font-semibold">
 						Lesson Notes

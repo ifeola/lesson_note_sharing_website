@@ -44,6 +44,12 @@ class ConflictError extends CustomError {
 	}
 }
 
+class DownloadError extends CustomError {
+	constructor(message = "Error downloading file") {
+		super(409, message);
+	}
+}
+
 export {
 	NotAllowedError,
 	NotFoundError,
@@ -52,4 +58,5 @@ export {
 	AuthorizationError,
 	ConflictError,
 	CustomError,
+	DownloadError,
 };

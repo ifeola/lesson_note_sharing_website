@@ -4,10 +4,10 @@ const NoteCard = () => {
 	return (
 		<div className="panel pressable bg-background transition-all p-4">
 			<div className="flex items-center justify-between gap-4 mb-4">
-				<span className="size-8 bg-accent/50 border border-brown-muted/50 grid place-content-center">
+				<span className="size-8 bg-accent/50 border border-brown-muted/50 rounded-sm grid place-content-center">
 					<FileText />
 				</span>
-				<span className="meta bg-accent/50 py-1 px-2 border border-brown-muted/50">
+				<span className="eyebrow bg-accent/50 py-0.5 px-1 border border-brown-muted/50 rounded-sm">
 					DOCX
 				</span>
 			</div>
