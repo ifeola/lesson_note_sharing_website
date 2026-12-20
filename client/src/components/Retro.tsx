@@ -6,12 +6,7 @@ type RetroProps = {
 };
 
 const Retro = ({ children, className = "" }: RetroProps) => {
-	return (
-		<div
-			className={`relative rounded-md border-2 shadow-black shadow-hard-sm ${className}`}>
-			{children}
-		</div>
-	);
+	return <div className={`panel ${className}`}>{children}</div>;
 };
 
 export default Retro;

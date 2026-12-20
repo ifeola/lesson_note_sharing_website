@@ -27,6 +27,7 @@
 
 	/* Ink */
 	--color-forest: #21443c; /* text, borders, shadows, footer, primary buttons */
+	--color-forest-dark: #050908;
 	--color-brown: #4b2a20; /* heading on terracotta hero */
 	--color-brown-muted: #6b5a3e; /* secondary text, mono meta */
 	--color-line: #a8946f; /* input / dashed borders */
@@ -50,15 +51,16 @@
 	--color-danger: #8e2f25;
 
 	/* Hard offset shadows: shadow-hard-sm / shadow-hard / shadow-hard-lg */
-	--shadow-hard-sm: 3px 3px 0 0 var(--color-forest);
-	--shadow-hard: 5px 5px 0 0 var(--color-forest);
-	--shadow-hard-lg: 8px 8px 0 0 var(--color-forest);
+	--shadow-hard-sm: 2px 2px 0 0 var(--color-forest-dark);
+	--shadow-hard: 4px 4px 0 0 var(--color-forest-dark);
+	--shadow-hard-lg: 6px 6px 0 0 var(--color-forest-dark);
 }
 
 /* =========================================================
    2. shadcn runtime tokens (light only, matches the designs)
    ========================================================= */
 :root {
+	/* color: #050908; */
 	--background: var(--color-sand);
 	--foreground: var(--color-forest);
 	--card: var(--color-cream);
@@ -242,8 +244,8 @@
 /* Outlined card with hard shadow (Note details, Latest notes, table) */
 @utility panel {
 	background: var(--color-card);
-	border: 1.5px solid var(--color-forest);
-	border-radius: var(--radius-lg);
+	border: 2px solid var(--color-forest);
+	border-radius: var(--radius-md);
 	box-shadow: var(--shadow-hard);
 }
 
@@ -268,7 +270,7 @@
 /* Dotted texture behind hero illustrations */
 @utility bg-dots {
 	background-image: radial-gradient(
-		color-mix(in oklab, currentColor 30%, transparent) 1px,
+		color-mix(in oklab, var(--color-secondary) 30%, transparent) 1px,
 		transparent 1px
 	);
 	background-size: 12px 12px;
@@ -283,12 +285,13 @@
 
 /* Button/chip that "presses" into its shadow. Pair with shadow-hard-sm */
 @utility pressable {
-	border: 1.5px solid var(--color-forest);
+	border: 2px solid var(--color-forest);
 	border-radius: var(--radius-md);
 	transition-property: translate, box-shadow;
+
 	&:hover {
 		translate: -1px -1px;
-		box-shadow: 4px 4px 0 0 var(--color-forest);
+		box-shadow: 0 0 0 0 var(--color-forest);
 	}
 	&:active {
 		translate: 3px 3px;
@@ -319,7 +322,7 @@
 	}
 
 	svg {
-		@apply size-6;
+		@apply size-4;
 	}
 
 	h1,
@@ -348,5 +351,6 @@
 	::placeholder {
 		color: var(--color-brown-muted);
 		opacity: 0.75;
+		font-size: 1rem;
 	}
 }

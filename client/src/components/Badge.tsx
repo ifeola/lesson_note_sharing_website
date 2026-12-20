@@ -5,12 +5,7 @@ const Badge = ({
 	content: string;
 	className?: string;
 }) => {
-	return (
-		<span
-			className={`block tracking-wide uppercase text-subtext-mobile md:text-subtext ${className}`}>
-			{content}
-		</span>
-	);
+	return <span className={`eyebrow ${className}`}>{content}</span>;
 };
 
 export default Badge;

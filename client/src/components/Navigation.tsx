@@ -1,7 +1,6 @@
 import { BookOpen, Library, Menu, Upload, type LucideIcon } from "lucide-react";
 import { Link, NavLink } from "react-router";
 import { Button } from "./ui/button";
-import Retro from "./Retro";
 
 const Navigation = () => {
 	const nav_items: {
@@ -26,13 +25,13 @@ const Navigation = () => {
 	return (
 		<nav className="flex items-center justify-between">
 			<Link to="/" className="flex items-center gap-2">
-				<Retro
+				<div
 					className={
-						"size-12 bg-primary text-primary grid place-items-center border-primary bg-secondary"
+						"size-12 panel text-primary grid place-items-center bg-secondary"
 					}>
 					<BookOpen className="size-8" />
-				</Retro>
-				<h3 className="font-bold">Lesson Library</h3>
+				</div>
+				<h4 className="text-h4-mobile md:text-h4 font-bold">Lesson Library</h4>
 			</Link>
 			<ul className="hidden md:flex items-center gap-6">
 				{nav_items.map((item) => {
@@ -50,8 +49,8 @@ const Navigation = () => {
 			</ul>
 			<Button
 				variant={"outline"}
-				className="rounded-sm size-14 cursor-pointer md:hidden">
-				<Menu className="size-8" />
+				className="rounded-sm size-12 cursor-pointer md:hidden">
+				<Menu className="size-6" />
 			</Button>
 		</nav>
 	);
