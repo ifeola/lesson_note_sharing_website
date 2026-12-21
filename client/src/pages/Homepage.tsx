@@ -19,6 +19,7 @@ import api from "@/api/api";
 import apiPaths from "@/api/apiPaths";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import type { AxiosError } from "axios";
+import type { note } from "@/types/types";
 // import { Button } from "@/components/ui/button";
 
 const HomePage = () => {
@@ -63,7 +64,6 @@ const HomePage = () => {
 
 	const getClasses = async () => {
 		const classes = await api.get(apiPaths.classes.GET_CLASSES);
-		console.log(classes);
 		return classes.data;
 	};
 
@@ -80,7 +80,21 @@ const HomePage = () => {
 		placeholderData: keepPreviousData,
 	});
 
-	if (isClassesPending) {
+	const {
+		data: notes,
+		isPending: isNotesPending,
+		isError: isNotesError,
+		error: notesError,
+	} = useQuery({
+		queryKey: ["notes"],
+		queryFn: async () => {
+			const notes = await api.get(apiPaths.notes.GET_NOTES());
+			return notes?.data;
+		},
+		placeholderData: keepPreviousData,
+	});
+
+	if (isClassesPending || isNotesPending) {
 		return <div>Pending...</div>;
 	}
 
@@ -168,13 +182,9 @@ const HomePage = () => {
 						Lesson Notes
 					</h3>
 
-					<div className="grid gap-4 grid-cols-1 md:grid-cols-3 mt-4">
-						{Array.from({ length: 9 }, () => {}).map((_) => {
-							return (
-								<Link to={"/"} className="">
-									<NoteCard />
-								</Link>
-							);
+					<div className="grid-template mt-4">
+						{notes.notes.map((note: note) => {
+							return <NoteCard note={note} key={note.id} />;
 						})}
 					</div>
 				</div>
