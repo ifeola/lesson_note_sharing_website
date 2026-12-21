@@ -1,9 +1,9 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import fs from "fs/promises";
 import multer from "multer";
 import type { Request, Response, NextFunction } from "express";
 import { db } from "../database/db.ts";
-import { notes } from "../database/schema.ts";
+import { classes, notes, subjects } from "../database/schema.ts";
 import path from "node:path";
 import { eq } from "drizzle-orm";
 import { DownloadError, NotFoundError } from "../utils/CustomError.ts";
@@ -34,7 +34,8 @@ const upload = multer({
 });
 
 const uploadFile = async (req: Request, res: Response, next: NextFunction) => {
-	if (!req.file) return res.status(400).json({ error: "No file uploaded" });
+	if (!req.file || !req.body)
+		return res.status(400).json({ error: "No file uploaded" });
 
 	const {
 		filename,
@@ -45,8 +46,35 @@ const uploadFile = async (req: Request, res: Response, next: NextFunction) => {
 		path: filepath,
 	} = req.file;
 
+	const removeFile = () => fs.unlink(filepath).catch(() => {});
+	const { description, class_id, subject_id } = req.body;
+
+	if (!class_id || !subject_id) {
+		await removeFile();
+		return res
+			.status(400)
+			.json({ error: "class_id and subject_id are required" });
+	}
+
+	const checksum = createHash("sha256")
+		.update(await fs.readFile(filepath))
+		.digest("hex");
 	const id = path.parse(filename).name;
+
 	try {
+		const [existing] = await db
+			.select({ id: notes.id, checksum: notes.checksum })
+			.from(notes)
+			.where(eq(notes.checksum, checksum));
+
+		if (existing) {
+			await removeFile();
+			return res.status(409).json({
+				error: "This file has already been uploaded",
+				existing_id: existing.id,
+			});
+		}
+
 		const [note] = await db
 			.insert(notes)
 			.values({
@@ -56,8 +84,10 @@ const uploadFile = async (req: Request, res: Response, next: NextFunction) => {
 				original_filename: originalname,
 				file_type: mimetype,
 				file_size: size,
-				class_id: "6dc70339-8c5e-4c52-bd76-cdc1447d0358",
-				subject_id: "8880f08f-97ab-4b54-a3a8-f56e44628c72",
+				description,
+				class_id,
+				subject_id,
+				checksum,
 			})
 			.returning({
 				id: notes.id,
@@ -68,7 +98,7 @@ const uploadFile = async (req: Request, res: Response, next: NextFunction) => {
 
 		res.status(201).json(note);
 	} catch (err) {
-		await fs.unlink(filepath).catch(() => {}); // don't leave an orphan file
+		await removeFile(); // don't leave an orphan file
 		next(err);
 	}
 };
@@ -88,7 +118,32 @@ const getFile = async (req: Request, res: Response, next: NextFunction) => {
 	res.send(rows);
 };
 
-const getFiles = async (req: Request, res: Response, next: NextFunction) => {};
+const getFiles = async (req: Request, res: Response, next: NextFunction) => {
+	const data = await db
+		.select({
+			id: notes.id,
+			title: notes.title,
+			description: notes.description,
+			original_filename: notes.original_filename,
+			size: notes.file_size,
+			file_type: notes.file_type,
+			download_count: notes.download_count,
+			class_name: classes.name,
+			subject_name: subjects.name,
+		})
+		.from(notes)
+		.fullJoin(classes, eq(classes.id, notes.class_id))
+		.fullJoin(subjects, eq(subjects.id, notes.subject_id))
+		.orderBy(notes.created_at)
+		.limit(6);
+	if (!data) {
+		return next(new NotFoundError("No notes found."));
+	}
+	return res.status(200).json({
+		success: true,
+		notes: data,
+	});
+};
 
 const downloadFile = async (
 	req: Request,

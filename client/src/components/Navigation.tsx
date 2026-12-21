@@ -36,7 +36,12 @@ const Navigation = () => {
 			<ul className="hidden md:flex items-center gap-6">
 				{nav_items.map((item) => {
 					return (
-						<NavLink key={item.id} to={item.to}>
+						<NavLink
+							key={item.id}
+							to={item.to}
+							className={({ isActive }) =>
+								`panel hover:pressable hover:panel hover:bg-primary hover:text-secondary transition-all p-2.5 ${isActive ? "text-secondary bg-primary" : "text-primary bg-background"}`
+							}>
 							<li className="flex items-center gap-2">
 								<span>
 									<item.icon />

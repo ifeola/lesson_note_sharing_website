@@ -36,6 +36,7 @@ export const notes = pgTable(
 		file_type: text("file_type").notNull(),
 		file_size: integer("file_size").notNull(),
 		download_count: integer("download_count").notNull().default(0),
+		checksum: text("checksum"),
 		class_id: uuid("class_id")
 			.notNull()
 			.references(() => classes.id, { onDelete: "restrict" }),

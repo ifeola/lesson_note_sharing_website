@@ -15,49 +15,89 @@ import { Link } from "react-router";
 import Badge from "@/components/Badge";
 import hero_img from "@/assets/hero_img.png";
 import NoteCard from "@/components/NoteCard";
+import api from "@/api/api";
+import apiPaths from "@/api/apiPaths";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import type { AxiosError } from "axios";
+// import { Button } from "@/components/ui/button";
 
 const HomePage = () => {
-	const classes = [
-		{
-			id: 20001,
-			name: "JSS 1",
-			type: "junior",
-			to: "/jss1",
-		},
-		{
-			id: 20002,
-			name: "JSS 2",
-			type: "junior",
-			to: "/jss2",
-		},
-		{
-			id: 20003,
-			name: "JSS 3",
-			type: "junior",
-			to: "/jss3",
-		},
-		{
-			id: 20004,
-			name: "SSS 1",
-			type: "senior",
-			to: "/sss1",
-		},
-		{
-			id: 20006,
-			name: "SSS 2",
-			type: "senior",
-			to: "/sss2",
-		},
-		{
-			id: 20006,
-			name: "SSS 3",
-			type: "senior",
-			to: "/sss3",
-		},
-	];
+	// const classes = [
+	// 	{
+	// 		id: 20001,
+	// 		name: "JSS 1",
+	// 		type: "junior",
+	// 		to: "/jss1",
+	// 	},
+	// 	{
+	// 		id: 20002,
+	// 		name: "JSS 2",
+	// 		type: "junior",
+	// 		to: "/jss2",
+	// 	},
+	// 	{
+	// 		id: 20003,
+	// 		name: "JSS 3",
+	// 		type: "junior",
+	// 		to: "/jss3",
+	// 	},
+	// 	{
+	// 		id: 20004,
+	// 		name: "SSS 1",
+	// 		type: "senior",
+	// 		to: "/sss1",
+	// 	},
+	// 	{
+	// 		id: 20006,
+	// 		name: "SSS 2",
+	// 		type: "senior",
+	// 		to: "/sss2",
+	// 	},
+	// 	{
+	// 		id: 20006,
+	// 		name: "SSS 3",
+	// 		type: "senior",
+	// 		to: "/sss3",
+	// 	},
+	// ];
 
+	const getClasses = async () => {
+		const classes = await api.get(apiPaths.classes.GET_CLASSES);
+		console.log(classes);
+		return classes.data;
+	};
+
+	const {
+		data: classesData,
+		isPending: isClassesPending,
+		isError: isClassesError,
+		error: classesError,
+		// refetch: refetchFilters,
+	} = useQuery({
+		queryKey: ["classes"],
+		queryFn: getClasses,
+		staleTime: 1000 * 60 * 5,
+		placeholderData: keepPreviousData,
+	});
+
+	if (isClassesPending) {
+		return <div>Pending...</div>;
+	}
+
+	if (isClassesError) {
+		const status = (classesError as AxiosError)?.response?.status;
+		const message =
+			status === 404
+				? "No classes were found"
+				: "Failed to load classes. Please try again later.";
+		return (
+			<div className="flex w-full flex-col items-center justify-center gap-3 py-20 animate-in fade-in-0 duration-500 fill-mode-both">
+				<p className="text-sm text-muted-foreground">{message}</p>
+			</div>
+		);
+	}
 	return (
-		<div className="pt-24">
+		<div className="pt-24 md:pt-32">
 			<section>
 				<div className="hero bg-primary p-2">
 					<div className="border border-secondary/40 rounded-sm p-4 md:px-10 md:py-6 grid grid-cols-1 md:grid-cols-2 items-center gap-2">
@@ -94,26 +134,30 @@ const HomePage = () => {
 						Browse by class
 					</h3>
 					<div className="grid gap-4 grid-cols-1 md:grid-cols-3 mt-4">
-						{classes.map((cls) => {
-							return (
-								<Link
-									key={cls.id}
-									to={cls.to}
-									className="panel pressable transition-all">
-									<Card>
-										<CardHeader className="flex items-center justify-between border-b border-border">
-											<CardTitle>{cls.type}</CardTitle>
-											<CardAction>
-												<ArrowDown className="rotate-225" />
-											</CardAction>
-										</CardHeader>
-										<CardContent>
-											<p className="text-3xl mt-10"> {cls.name}</p>
-										</CardContent>
-									</Card>
-								</Link>
-							);
-						})}
+						{classesData.classes.map(
+							(cls: { id: string; name: string; sort: number }) => {
+								return (
+									<Link
+										key={cls.id}
+										to={"/"}
+										className="panel pressable transition-all">
+										<Card>
+											<CardHeader className="flex items-center justify-between border-b border-border">
+												<CardTitle>
+													{cls.name.includes("jss") ? "junior" : "senior"}
+												</CardTitle>
+												<CardAction>
+													<ArrowDown className="rotate-225" />
+												</CardAction>
+											</CardHeader>
+											<CardContent>
+												<p className="text-3xl mt-10 uppercase"> {cls.name}</p>
+											</CardContent>
+										</Card>
+									</Link>
+								);
+							},
+						)}
 					</div>
 				</div>
 			</section>
