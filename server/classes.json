@@ -1,0 +1,26 @@
+[
+	{
+		"name": "jss1",
+		"sort_order": 1
+	},
+	{
+		"name": "jss2",
+		"sort_order": 2
+	},
+	{
+		"name": "jss3",
+		"sort_order": 3
+	},
+	{
+		"name": "sss1",
+		"sort_order": 4
+	},
+	{
+		"name": "sss2",
+		"sort_order": 5
+	},
+	{
+		"name": "sss3",
+		"sort_order": 6
+	}
+]

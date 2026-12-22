@@ -8,6 +8,7 @@ import path from "node:path";
 import { eq } from "drizzle-orm";
 import { DownloadError, NotFoundError } from "../utils/CustomError.ts";
 import { NOTES_DIR } from "../config/upload.ts";
+import { BUCKET, supabase } from "../config/supabase.ts";
 
 const ALLOWED: Record<string, string> = {
 	"application/pdf": ".pdf",
@@ -15,18 +16,18 @@ const ALLOWED: Record<string, string> = {
 		".docx",
 };
 
-const storage = multer.diskStorage({
-	destination: (req, file, cb) => {
-		cb(null, NOTES_DIR);
-	},
-	filename: (req, file, cb) => {
-		cb(null, `${randomUUID()}${ALLOWED[file.mimetype]}`);
-	},
-});
+// const storage = multer.diskStorage({
+// 	destination: (req, file, cb) => {
+// 		cb(null, NOTES_DIR);
+// 	},
+// 	filename: (req, file, cb) => {
+// 		cb(null, `${randomUUID()}${ALLOWED[file.mimetype]}`);
+// 	},
+// });
 
 const upload = multer({
-	storage: storage,
-	limits: { fileSize: 5 * 1024 * 1024 },
+	storage: multer.memoryStorage(),
+	limits: { fileSize: 3 * 1024 * 1024 },
 	fileFilter: (req, file, cb) => {
 		if (file.mimetype in ALLOWED) cb(null, true);
 		else cb(new Error("Only PDF and DOCX files are allowed"));
@@ -37,50 +38,46 @@ const uploadFile = async (req: Request, res: Response, next: NextFunction) => {
 	if (!req.file || !req.body)
 		return res.status(400).json({ error: "No file uploaded" });
 
-	const {
-		filename,
-		originalname,
-		buffer,
-		mimetype,
-		size,
-		path: filepath,
-	} = req.file;
-
-	const removeFile = () => fs.unlink(filepath).catch(() => {});
-	const { description, class_id, subject_id } = req.body;
+	const { originalname, buffer, mimetype, size } = req.file;
+	const { title, description, class_id, subject_id } = req.body;
 
 	if (!class_id || !subject_id) {
-		await removeFile();
 		return res
 			.status(400)
 			.json({ error: "class_id and subject_id are required" });
 	}
 
-	const checksum = createHash("sha256")
-		.update(await fs.readFile(filepath))
-		.digest("hex");
-	const id = path.parse(filename).name;
+	const id = randomUUID();
+	const filename = `${id}${ALLOWED[mimetype]}`; // name inside the bucket
+	let uploaded = false;
 
 	try {
-		const [existing] = await db
-			.select({ id: notes.id, checksum: notes.checksum })
-			.from(notes)
-			.where(eq(notes.checksum, checksum));
+		const checksum = createHash("sha256").update(buffer).digest("hex");
 
-		if (existing) {
-			await removeFile();
-			return res.status(409).json({
-				error: "This file has already been uploaded",
-				existing_id: existing.id,
-			});
-		}
+		// const [existing] = await db
+		// 	.select({ id: notes.id, checksum: notes.checksum })
+		// 	.from(notes)
+		// 	.where(eq(notes.checksum, checksum));
+
+		// if (existing) {
+		// 	return res.status(409).json({
+		// 		error: "This file has already been uploaded",
+		// 		existing_id: existing?.id,
+		// 	});
+		// }
+
+		const { error } = await supabase.storage
+			.from(BUCKET)
+			.upload(filename, buffer, { contentType: mimetype, upsert: false });
+		if (error) throw error;
+		uploaded = true;
 
 		const [note] = await db
 			.insert(notes)
 			.values({
 				id,
 				filename,
-				title: path.parse(originalname).name,
+				title: title?.trim() || path.parse(originalname).name,
 				original_filename: originalname,
 				file_type: mimetype,
 				file_size: size,
@@ -91,6 +88,7 @@ const uploadFile = async (req: Request, res: Response, next: NextFunction) => {
 			})
 			.returning({
 				id: notes.id,
+				title: notes.title,
 				filename: notes.filename,
 				file_size: notes.file_size,
 				file_type: notes.file_type,
@@ -98,7 +96,7 @@ const uploadFile = async (req: Request, res: Response, next: NextFunction) => {
 
 		res.status(201).json(note);
 	} catch (err) {
-		await removeFile(); // don't leave an orphan file
+		if (uploaded) await supabase.storage.from(BUCKET).remove([filename]);
 		next(err);
 	}
 };
