@@ -54,17 +54,17 @@ const uploadFile = async (req: Request, res: Response, next: NextFunction) => {
 	try {
 		const checksum = createHash("sha256").update(buffer).digest("hex");
 
-		// const [existing] = await db
-		// 	.select({ id: notes.id, checksum: notes.checksum })
-		// 	.from(notes)
-		// 	.where(eq(notes.checksum, checksum));
+		const [existing] = await db
+			.select({ id: notes.id })
+			.from(notes)
+			.where(eq(notes.checksum, checksum));
 
-		// if (existing) {
-		// 	return res.status(409).json({
-		// 		error: "This file has already been uploaded",
-		// 		existing_id: existing?.id,
-		// 	});
-		// }
+		if (existing) {
+			return res.status(409).json({
+				error: "This file has already been uploaded",
+				existing_id: existing?.id,
+			});
+		}
 
 		const { error } = await supabase.storage
 			.from(BUCKET)
