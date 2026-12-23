@@ -1,6 +1,5 @@
 import type { note } from "@/types/types";
 import { FileText } from "lucide-react";
-import { Button } from "./ui/button";
 import { Link } from "react-router";
 
 const NoteCard = ({ note }: { note: note }) => {

@@ -1,32 +1,20 @@
-/*
-Font families defined by this CSS:
-  - InterVariable  variable font for modern web browsers
-  - Inter          static fonts for older web browsers (small optical size)
-  - InterDisplay   static fonts for older web browsers (large optical size)
-
-Usage example:
-  :root { font-family: Inter, sans-serif; }
-  @supports (font-variation-settings: normal) {
-    :root { font-family: InterVariable, sans-serif; }
-  }
-
-*/
 @font-face {
-	font-family: InterVariable;
+	font-family: inter;
 	font-style: normal;
 	font-weight: 100 900;
 	font-display: swap;
-	src: url("../../public/fonts/Inter-Regular.woff2") format("woff2");
+	src: url("../fonts/InterVariable.woff2") format("woff2");
 }
+
 @font-face {
-	font-family: InterVariable;
+	font-family: inter;
 	font-style: italic;
 	font-weight: 100 900;
 	font-display: swap;
-	src: url("../../public/fonts/Inter-Regular.woff2") format("woff2");
+	src: url("../fonts/InterVariable-Italic.woff2") format("woff2");
 }
 
-@font-feature-values InterVariable {
+@font-feature-values inter {
 	@character-variant {
 		cv01: 1;
 		cv02: 2;
@@ -73,4 +61,14 @@ Usage example:
 		circled-characters: 5; /* Circled characters */
 		squared-characters: 6; /* Squared characters */
 	}
+}
+
+.inter {
+	font-family:
+		inter,
+		inter Fallback;
+}
+
+.inter_variable {
+	--font-inter: "inter", "inter Fallback";
 }

@@ -40,7 +40,7 @@ const Navigation = () => {
 							key={item.id}
 							to={item.to}
 							className={({ isActive }) =>
-								`panel hover:pressable hover:panel hover:bg-primary hover:text-secondary transition-all p-2.5 ${isActive ? "text-secondary bg-primary" : "text-primary bg-background"}`
+								`panel hover:pressable hover:panel hover:bg-primary hover:text-secondary transition-all p-2.5 text-link font-sans ${isActive ? "text-secondary bg-primary" : "text-primary bg-background"}`
 							}>
 							<li className="flex items-center gap-2">
 								<span>

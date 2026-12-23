@@ -20,6 +20,7 @@ import apiPaths from "@/api/apiPaths";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import type { AxiosError } from "axios";
 import type { note } from "@/types/types";
+import LoadingCard from "@/components/LoadingCard";
 // import { Button } from "@/components/ui/button";
 
 const HomePage = () => {
@@ -94,10 +95,6 @@ const HomePage = () => {
 		placeholderData: keepPreviousData,
 	});
 
-	if (isClassesPending || isNotesPending) {
-		return <div>Pending...</div>;
-	}
-
 	if (isClassesError) {
 		const status = (classesError as AxiosError)?.response?.status;
 		const message =
@@ -147,30 +144,61 @@ const HomePage = () => {
 					<h3 className="text-h3-mobile md:text-h3 font-semibold">
 						Browse by class
 					</h3>
-					<div className="grid gap-4 grid-cols-1 md:grid-cols-3 mt-4">
-						{classesData.classes.map(
-							(cls: { id: string; name: string; sort: number }) => {
-								return (
-									<Link
-										key={cls.id}
-										to={"/"}
-										className="panel pressable transition-all">
-										<Card>
-											<CardHeader className="flex items-center justify-between border-b border-border">
-												<CardTitle>
-													{cls.name.includes("jss") ? "junior" : "senior"}
-												</CardTitle>
-												<CardAction>
-													<ArrowDown className="rotate-225" />
-												</CardAction>
-											</CardHeader>
-											<CardContent>
-												<p className="text-3xl mt-10 uppercase"> {cls.name}</p>
-											</CardContent>
-										</Card>
-									</Link>
-								);
-							},
+					<div className="mt-4">
+						{isClassesPending ? (
+							<div className="grid-template">
+								{Array.from({ length: 6 }).map((_) => {
+									return (
+										<div
+											className="animate-pulse grid-template"
+											aria-busy="true">
+											{Array.from({ length: 6 }).map((_, i) => (
+												<div key={i} className="panel">
+													<Card>
+														<CardHeader className="flex items-center justify-between border-b border-border">
+															<div className="h-4 w-16 rounded bg-muted" />
+															<div className="size-6 rounded bg-muted" />
+														</CardHeader>
+														<CardContent>
+															<div className="mt-10 h-9 w-24 rounded bg-muted" />
+														</CardContent>
+													</Card>
+												</div>
+											))}
+										</div>
+									);
+								})}
+							</div>
+						) : (
+							<div className="grid-template">
+								{classesData.classes.map(
+									(cls: { id: string; name: string; sort: number }) => {
+										return (
+											<Link
+												key={cls.id}
+												to={"/"}
+												className="panel pressable transition-all">
+												<Card>
+													<CardHeader className="flex items-center justify-between border-b border-border">
+														<CardTitle>
+															{cls.name.includes("jss") ? "junior" : "senior"}
+														</CardTitle>
+														<CardAction>
+															<ArrowDown className="rotate-225" />
+														</CardAction>
+													</CardHeader>
+													<CardContent>
+														<p className="text-3xl mt-10 uppercase">
+															{" "}
+															{cls.name}
+														</p>
+													</CardContent>
+												</Card>
+											</Link>
+										);
+									},
+								)}
+							</div>
 						)}
 					</div>
 				</div>
@@ -181,11 +209,20 @@ const HomePage = () => {
 					<h3 className="text-h3-mobile md:text-h3 font-semibold">
 						Lesson Notes
 					</h3>
-
-					<div className="grid-template mt-4">
-						{notes.notes.map((note: note) => {
-							return <NoteCard note={note} key={note.id} />;
-						})}
+					<div className="mt-4">
+						{isNotesPending ? (
+							<div className="grid-template">
+								{Array.from({ length: 6 }).map((_) => {
+									return <LoadingCard />;
+								})}
+							</div>
+						) : (
+							<div className="grid-template">
+								{notes.notes.map((note: note) => {
+									return <NoteCard note={note} key={note.id} />;
+								})}
+							</div>
+						)}
 					</div>
 				</div>
 			</section>

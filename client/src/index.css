@@ -1,9 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Space+Grotesk:wght@300..700&display=swap");
+@import "./styles/inter.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/inter";
-@import "./styles/inter.css";
+/* @import "@fontsource-variable/inter"; */
+/* @plugin "@tailwindcss/typography"; */
 /* @import "./styles/retro.css"; */
 
 @custom-variant dark (&:is(.dark *));
@@ -60,7 +61,6 @@
    2. shadcn runtime tokens (light only, matches the designs)
    ========================================================= */
 :root {
-	/* color: #050908; */
 	--background: var(--color-sand);
 	--foreground: var(--color-forest);
 	--card: var(--color-cream);
@@ -93,15 +93,18 @@
 	--sidebar-accent-foreground: var(--color-forest);
 	--sidebar-border: var(--color-forest);
 	--sidebar-ring: var(--color-gold-deep);
+
+	--default-font-family: var(--font-inter), system-ui;
+	--default-font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 /* =========================================================
    3. Map tokens to utilities
    ========================================================= */
 @theme inline {
-	--font-sans: "InterVariable", system-ui, sans-serif;
-	--font-heading: "Fraunces", Georgia, "Times New Roman", serif;
-	--font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+	--font-sans: "inter", system-ui, sans-serif;
+	--font-heading: "Space Grotesk", Georgia, "Times New Roman", serif;
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
@@ -311,15 +314,11 @@
    ========================================================= */
 @layer base {
 	* {
-		@apply border-border outline-ring/50;
-	}
-
-	html {
-		@apply font-sans;
+		@apply border-border m-0 p-0 outline-ring/50;
 	}
 
 	body {
-		@apply bg-background text-foreground text-copy antialiased;
+		@apply font-sans bg-background text-foreground text-copy antialiased;
 	}
 
 	svg,

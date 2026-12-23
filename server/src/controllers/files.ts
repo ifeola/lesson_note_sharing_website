@@ -161,10 +161,13 @@ const downloadFile = async (
 		return next(new NotFoundError("Note not found."));
 	}
 
-	const file_path = path.join(NOTES_DIR, note.filename);
-	res.download(file_path, note.original_filename, (err) => {
-		if (err && !res.headersSent) next(new DownloadError());
-	});
+	const { data, error } = await supabase.storage
+		.from(BUCKET)
+		.createSignedUrl(note.filename, 60, { download: note.original_filename });
+
+	if (error || !data) return res.status(404).json({ error: "File not found" });
+
+	res.redirect(data.signedUrl);
 };
 
 export { upload, uploadFile, getFile, getFiles, downloadFile };
