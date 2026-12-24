@@ -2,10 +2,10 @@
 	"name": "server",
 	"version": "1.0.0",
 	"description": "",
-	"main": "index.js",
+	"main": "server.js",
 	"scripts": {
 		"build": "tsc",
-		"start": "node dist/server.js",
+		"start": "node --env-file=.env dist/server.js",
 		"dev": "tsx watch --env-file=.env src/server.ts",
 		"typecheck": "tsc --noEmit",
 		"db:generate": "drizzle-kit generate",

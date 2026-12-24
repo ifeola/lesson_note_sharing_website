@@ -23,6 +23,7 @@
 		// Stricter Typechecking Options
 		"noUncheckedIndexedAccess": true,
 		"exactOptionalPropertyTypes": true,
+		"rewriteRelativeImportExtensions": true,
 
 		// Style Options
 		// "noImplicitReturns": true,
@@ -31,8 +32,8 @@
 		// "noUnusedParameters": true,
 		// "noFallthroughCasesInSwitch": true,
 		// "noPropertyAccessFromIndexSignature": true,
-		"allowImportingTsExtensions": true,
-		"noEmit": true,
+		// "allowImportingTsExtensions": true,
+		// "noEmit": true,
 
 		// Recommended Options
 		"strict": true,
@@ -42,5 +43,6 @@
 		"noUncheckedSideEffectImports": true,
 		"moduleDetection": "force",
 		"skipLibCheck": true
-	}
+	},
+	"include": ["src/**/*"]
 }
