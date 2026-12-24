@@ -1,2 +1,8 @@
 allowBuilds:
   esbuild: true
+permissions:
+  drizzle-kit:
+    skills: true
+skills:
+  dirs:
+    - .github/skills

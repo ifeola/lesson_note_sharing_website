@@ -11,8 +11,8 @@ const errorHandler = async (
 	const message =
 		err instanceof CustomError ? err.message : "Internal server error";
 
-	if (process.env.NODE_ENV !== "production") {
-		console.log(err);
+	if (process.env.NODE_ENV === "production") {
+		console.log(err.cause);
 	}
 
 	return res.status(statusCode).json({
