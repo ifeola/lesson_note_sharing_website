@@ -80,7 +80,6 @@ const HomePage = () => {
 		data: notes,
 		isPending: isNotesPending,
 		isError: isNotesError,
-		error: notesError,
 	} = useQuery({
 		queryKey: ["notes"],
 		queryFn: async () => {
@@ -109,7 +108,7 @@ const HomePage = () => {
 					copy="Free lesson notes. Pick your class and download"
 					title="Student Notes Hub"
 					badge="lesson library">
-					<Search className="mt-3 bg-background" />
+					<Search className="mt-6 bg-background" />
 				</Hero>
 			</section>
 
@@ -143,6 +142,8 @@ const HomePage = () => {
 									);
 								})}
 							</div>
+						) : isClassesError ? (
+							<p>Couldn't load classes. Please try again.</p>
 						) : (
 							<div className="grid-template">
 								{classesData.classes.map(

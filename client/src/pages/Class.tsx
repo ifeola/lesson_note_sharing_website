@@ -33,6 +33,7 @@ const Class = () => {
 	return (
 		<section className="pt-24 md:pt-32">
 			<Hero
+				isLoading={isPending}
 				badge={cls?.name.includes("jss") ? "junior" : "senior"}
 				title={`${cls?.name.toUpperCase()} class notes and guides`}
 				copy="Browse notes and practice guides"></Hero>
