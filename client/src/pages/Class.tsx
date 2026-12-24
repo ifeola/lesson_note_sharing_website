@@ -3,10 +3,11 @@ import apiPaths from "@/api/apiPaths";
 import Badge from "@/components/Badge";
 import Hero from "@/components/Hero";
 import LoadingCard from "@/components/LoadingCard";
+import NoNotes from "@/components/NoNote";
 import NoteCard from "@/components/NoteCard";
 import Search from "@/components/Search";
 import type { note } from "@/types/types";
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 
 const Class = () => {
@@ -21,17 +22,19 @@ const Class = () => {
 	};
 
 	const { data, isPending, error, isError } = useQuery({
-		queryKey: ["cls_notes", "cls"],
+		queryKey: ["cls_notes", "cls", id],
 		queryFn: getClassNotes,
 		staleTime: 1000 * 60 * 5,
-		placeholderData: keepPreviousData,
 	});
+
+	const notes: note[] = data?.cls_notes?.data?.cls_notes;
+	const cls = data?.cls?.data?.cls;
 
 	return (
 		<section className="pt-24 md:pt-32">
 			<Hero
-				badge={isPending ? "Loading..." : data?.cls?.data?.cls?.name}
-				title={isPending ? "Loading..." : data?.cls?.data?.cls?.name}
+				badge={cls?.name.includes("jss") ? "junior" : "senior"}
+				title={`${cls?.name.toUpperCase()} class notes and guides`}
 				copy="Browse notes and practice guides"></Hero>
 			<div className="grid md:grid-cols-3 md:items-center md:justify-between mt-section mb-3 gap-2">
 				<div className="md:col-span-2 flex items-center gap-4">
@@ -39,8 +42,8 @@ const Class = () => {
 						Available notes
 					</h3>
 					<Badge
-						className="bg-tan px-1 py-0.5  border border-forest"
-						content={`notes`}
+						className="bg-tan px-1 py-0.5  border border-forest capitalize"
+						content={`${notes?.length} notes`}
 					/>
 				</div>
 				<Search className="border-forest md:col-span-1" />
@@ -48,14 +51,18 @@ const Class = () => {
 			<div className="panel overflow-hidden p-4 mb-section">
 				{isPending ? (
 					<div className="grid-template">
-						{Array.from({ length: 6 }).map((_) => {
-							return <LoadingCard />;
+						{Array.from({ length: 6 }).map((_, i) => {
+							return <LoadingCard key={i} />;
 						})}
 					</div>
+				) : isError ? (
+					<p>Couldn't load notes. Please try again.</p>
+				) : notes.length === 0 ? (
+					<NoNotes />
 				) : (
 					<div className="grid-template">
-						{data?.cls_notes?.data?.cls_notes?.map((note: note) => {
-							return <NoteCard note={note} />;
+						{notes.map((note: note) => {
+							return <NoteCard key={note.id} note={note} />;
 						})}
 					</div>
 				)}

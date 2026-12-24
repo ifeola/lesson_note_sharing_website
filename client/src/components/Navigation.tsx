@@ -46,7 +46,7 @@ const Navigation = () => {
 								<span>
 									<item.icon />
 								</span>
-								<h4>{item.name}</h4>
+								<h4 className="text-link font-semibold">{item.name}</h4>
 							</li>
 						</NavLink>
 					);
