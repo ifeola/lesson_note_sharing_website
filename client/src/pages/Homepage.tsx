@@ -60,7 +60,7 @@ const HomePage = () => {
 
 	const getClasses = async () => {
 		const classes = await api.get(apiPaths.classes.GET_CLASSES);
-		return classes.data;
+		return classes?.data;
 	};
 
 	const {
