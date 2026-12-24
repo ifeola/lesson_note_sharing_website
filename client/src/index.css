@@ -229,6 +229,13 @@
    ========================================================= */
 
 /* Mono uppercase label: "TEACHER AREA", "JUNIOR", "NOTE TITLE" */
+@utility grid-table {
+	display: grid;
+	grid-template-columns: 1fr 16rem 12rem;
+	align-items: center;
+	gap: 1rem;
+}
+
 @utility eyebrow {
 	font-family: var(--font-mono);
 	font-size: 0.75rem;

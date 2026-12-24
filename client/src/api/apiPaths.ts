@@ -1,6 +1,8 @@
 const apiPaths = {
 	classes: {
 		GET_CLASSES: "/classes",
+		GET_CLASS: (id: string) => `/classes/${id}`,
+		GET_CLASS_NOTE: (id: string) => `/classes/${id}/notes`,
 	},
 
 	notes: {

@@ -1,19 +1,12 @@
 import {
-	InputGroup,
-	InputGroupAddon,
-	InputGroupInput,
-} from "@/components/ui/input-group";
-import {
 	Card,
 	CardAction,
 	CardContent,
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { ArrowDown, SearchIcon } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { Link } from "react-router";
-import Badge from "@/components/Badge";
-import hero_img from "@/assets/hero_img.png";
 import NoteCard from "@/components/NoteCard";
 import api from "@/api/api";
 import apiPaths from "@/api/apiPaths";
@@ -21,6 +14,8 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import type { AxiosError } from "axios";
 import type { note } from "@/types/types";
 import LoadingCard from "@/components/LoadingCard";
+import Hero from "@/components/Hero";
+import Search from "@/components/Search";
 // import { Button } from "@/components/ui/button";
 
 const HomePage = () => {
@@ -110,33 +105,12 @@ const HomePage = () => {
 	return (
 		<div className="pt-24 md:pt-32">
 			<section>
-				<div className="hero bg-primary p-2">
-					<div className="border border-secondary/40 rounded-sm p-4 md:px-10 md:py-6 grid grid-cols-1 md:grid-cols-2 items-center gap-2">
-						<div className="">
-							<div>
-								<Badge
-									content={"lesson library"}
-									className="text-secondary/60"
-								/>
-								<h1 className="text-h1-mobile md:text-h1 text-background my-2">
-									Student Notes Hub
-								</h1>
-								<p className="text-copy-mobile md:text-copy text-background">
-									Free lesson notes. Pick your class and download.
-								</p>
-							</div>
-							<InputGroup className="mt-3 bg-background">
-								<InputGroupInput placeholder="Search..." className="text-xl" />
-								<InputGroupAddon>
-									<SearchIcon />
-								</InputGroupAddon>
-							</InputGroup>
-						</div>
-						<div className="bg-dots">
-							<img src={hero_img} alt="hero image" />
-						</div>
-					</div>
-				</div>
+				<Hero
+					copy="Free lesson notes. Pick your class and download"
+					title="Student Notes Hub"
+					badge="lesson library">
+					<Search className="mt-3 bg-background" />
+				</Hero>
 			</section>
 
 			<section className="mt-section">
@@ -176,7 +150,7 @@ const HomePage = () => {
 										return (
 											<Link
 												key={cls.id}
-												to={"/"}
+												to={`/classes/${cls.id}/notes`}
 												className="panel pressable transition-all">
 												<Card>
 													<CardHeader className="flex items-center justify-between border-b border-border">
