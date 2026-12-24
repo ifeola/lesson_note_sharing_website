@@ -8,7 +8,10 @@ const app: Express = express();
 
 const corsOptions: CorsOptions = {
 	origin: (origin, callback) => {
-		const allowedOrigins = ["http://localhost:5173", "https://example.com"];
+		const allowedOrigins = [
+			"http://localhost:5173",
+			"https://notte-55wg.onrender.com",
+		];
 		if (!origin || allowedOrigins.includes(origin)) {
 			callback(null, true);
 		} else {

@@ -189,7 +189,7 @@ const HomePage = () => {
 							</div>
 						) : (
 							<div className="grid-template">
-								{notes.notes.map((note: note) => {
+								{notes?.notes?.map((note: note) => {
 									return <NoteCard note={note} key={note.id} />;
 								})}
 							</div>
