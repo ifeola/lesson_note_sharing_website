@@ -11,7 +11,7 @@ import NoteCard from "@/components/NoteCard";
 import api from "@/api/api";
 import apiPaths from "@/api/apiPaths";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import type { AxiosError } from "axios";
+// import type { AxiosError } from "axios";
 import type { note } from "@/types/types";
 import LoadingCard from "@/components/LoadingCard";
 import Hero from "@/components/Hero";
@@ -62,7 +62,7 @@ const HomePage = () => {
 		data: classesData,
 		isPending: isClassesPending,
 		isError: isClassesError,
-		error: classesError,
+		// error: classesError,
 		// refetch: refetchFilters,
 	} = useQuery({
 		queryKey: ["classes"],
