@@ -1,6 +1,14 @@
-import { BookOpen, Library, Menu, Upload, type LucideIcon } from "lucide-react";
+import {
+	BookOpen,
+	Library,
+	Menu,
+	Upload,
+	X,
+	type LucideIcon,
+} from "lucide-react";
 import { Link, NavLink } from "react-router";
 import { Button } from "./ui/button";
+import { useState } from "react";
 
 const Navigation = () => {
 	const nav_items: {
@@ -22,6 +30,9 @@ const Navigation = () => {
 			icon: Upload,
 		},
 	];
+
+	const [openNavigation, setOpenNavigation] = useState(false);
+
 	return (
 		<nav className="flex items-center justify-between">
 			<Link to="/" className="flex items-center gap-2">
@@ -52,11 +63,35 @@ const Navigation = () => {
 					);
 				})}
 			</ul>
+
+			<ul
+				className={`md:hidden absolute top-0 ${openNavigation ? "left-0" : "left-full"} w-full h-dvh flex flex-col bg-background items-start mt-16 transition-all`}>
+				{nav_items.map((item) => {
+					return (
+						<NavLink
+							key={item.id}
+							to={item.to}
+							className={({ isActive }) =>
+								`border-b border-b-border w-full hover:bg-primary hover:text-secondary transition-all px-4 py-4 text-left font-sans ${isActive ? "text-secondary bg-primary" : "text-primary bg-background"}`
+							}>
+							<li className="flex items-center gap-2">
+								<span>
+									<item.icon />
+								</span>
+								<h4 className="text-h4 font-semibold">{item.name}</h4>
+							</li>
+						</NavLink>
+					);
+				})}
+			</ul>
 			<Button
 				size={"icon-lg"}
 				variant={"outline"}
-				className="rounded-sm size-9 md:size-12 cursor-pointer md:hidden grid place-items-center">
-				<Menu className="size-6" />
+				className="rounded-sm size-9 md:size-12 cursor-pointer md:hidden grid place-items-center"
+				onClick={() => {
+					setOpenNavigation((prevValue) => !prevValue);
+				}}>
+				{openNavigation ? <X /> : <Menu />}
 			</Button>
 		</nav>
 	);
