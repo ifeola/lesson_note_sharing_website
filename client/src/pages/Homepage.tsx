@@ -58,11 +58,6 @@ const HomePage = () => {
 	// 	},
 	// ];
 
-	const getClasses = async () => {
-		const classes = await api.get(apiPaths.classes.GET_CLASSES);
-		return classes?.data;
-	};
-
 	const {
 		data: classesData,
 		isPending: isClassesPending,
@@ -71,7 +66,10 @@ const HomePage = () => {
 		// refetch: refetchFilters,
 	} = useQuery({
 		queryKey: ["classes"],
-		queryFn: getClasses,
+		queryFn: async () => {
+			const classes = await api.get(apiPaths.classes.GET_CLASSES);
+			return classes?.data;
+		},
 		staleTime: 1000 * 60 * 5,
 		placeholderData: keepPreviousData,
 	});
@@ -85,18 +83,18 @@ const HomePage = () => {
 		placeholderData: keepPreviousData,
 	});
 
-	if (isClassesError) {
-		const status = (classesError as AxiosError)?.response?.status;
-		const message =
-			status === 404
-				? "No classes were found"
-				: "Failed to load classes. Please try again later.";
-		return (
-			<div className="flex w-full flex-col items-center justify-center gap-3 py-20 animate-in fade-in-0 duration-500 fill-mode-both">
-				<p className="text-sm text-muted-foreground">{message}</p>
-			</div>
-		);
-	}
+	// if (isClassesError) {
+	// 	const status = (classesError as AxiosError)?.response?.status;
+	// 	const message =
+	// 		status === 404
+	// 			? "No classes were found"
+	// 			: "Failed to load classes. Please try again later.";
+	// 	return (
+	// 		<div className="flex w-full flex-col items-center justify-center gap-3 py-20 animate-in fade-in-0 duration-500 fill-mode-both">
+	// 			<p className="text-sm text-muted-foreground">{message}</p>
+	// 		</div>
+	// 	);
+	// }
 	return (
 		<div className="pt-24 md:pt-32">
 			<section>
