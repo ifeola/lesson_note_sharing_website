@@ -21,7 +21,7 @@ const Class = () => {
 		return { cls_notes, cls };
 	};
 
-	const { data, isPending, error, isError } = useQuery({
+	const { data, isPending, isError } = useQuery({
 		queryKey: ["cls_notes", "cls", id],
 		queryFn: getClassNotes,
 		staleTime: 1000 * 60 * 5,

@@ -76,11 +76,7 @@ const HomePage = () => {
 		placeholderData: keepPreviousData,
 	});
 
-	const {
-		data: notes,
-		isPending: isNotesPending,
-		isError: isNotesError,
-	} = useQuery({
+	const { data: notes, isPending: isNotesPending } = useQuery({
 		queryKey: ["notes"],
 		queryFn: async () => {
 			const notes = await api.get(apiPaths.notes.GET_NOTES());
