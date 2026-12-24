@@ -1,11 +1,17 @@
-import { drizzle } from "drizzle-orm/postgres-js";
+import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 
+const connectionString = process.env.DATABASE_URL;
+if (!connectionString) throw new Error("DATABASE_URL is not set");
+
 const pool = new Pool({
-	connectionString: process.env.SUPABASE_URL!,
+	connectionString,
 	idleTimeoutMillis: 30_000,
 	connectionTimeoutMillis: 5_000,
-	ssl: process.env.NODE_ENV === "production",
+	ssl:
+		process.env.NODE_ENV === "production"
+			? { rejectUnauthorized: false }
+			: false,
 	max: 10,
 });
 
