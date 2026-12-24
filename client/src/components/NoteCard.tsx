@@ -1,3 +1,4 @@
+import { rawApiUrl } from "@/api/api";
 import type { note } from "@/types/types";
 import { file_type, size } from "@/utils/utils";
 import { FileText } from "lucide-react";
@@ -28,7 +29,7 @@ const NoteCard = ({ note }: { note: note }) => {
 
 			<div>
 				<Link
-					to={`http://localhost:8080/api/v1/notes/${note.id}/download`}
+					to={`${rawApiUrl}/notes/${note.id}/download`}
 					download
 					className={
 						"pressable panel transition-all cursor-pointer w-full py-1 mt-3 block text-center"
