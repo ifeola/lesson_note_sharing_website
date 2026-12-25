@@ -1,5 +1,4 @@
 import { createHash, randomUUID } from "node:crypto";
-import fs from "fs/promises";
 import multer from "multer";
 import type { Request, Response, NextFunction } from "express";
 import { db } from "../database/db.ts";
@@ -170,4 +169,34 @@ const downloadFile = async (
 	res.redirect(data.signedUrl);
 };
 
-export { upload, uploadFile, getFile, getFiles, downloadFile };
+const viewFile = async (req: Request, res: Response, next: NextFunction) => {
+	const id = req.params.id as string;
+
+	const [note] = await db
+		.select({
+			filename: notes.filename,
+			original_filename: notes.original_filename,
+			file_type: notes.file_type,
+		})
+		.from(notes)
+		.where(eq(notes.id, id));
+
+	if (!note) return res.status(404).json({ error: "Note not found" });
+	if (note.file_type !== "application/pdf")
+		return res
+			.status(415)
+			.json({ error: "Preview is only available for PDFs" });
+
+	const { data, error } = await supabase.storage
+		.from(BUCKET)
+		.createSignedUrl(note.filename, 60);
+
+	if (error || !data) {
+		console.error("Signed URL error:", error);
+		return res.status(404).json({ error: "File not found" });
+	}
+
+	res.redirect(data.signedUrl);
+};
+
+export { upload, uploadFile, getFile, getFiles, downloadFile, viewFile };
