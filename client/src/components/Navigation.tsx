@@ -42,7 +42,7 @@ const Navigation = () => {
 					}>
 					<BookOpen className="size-6" />
 				</div>
-				<h4 className="text-h4-mobile md:text-h4 font-bold">Lesson Library</h4>
+				<h3 className="text-h3 font-bold">Lesson Library</h3>
 			</Link>
 			<ul className="hidden md:flex items-center gap-6">
 				{nav_items.map((item) => {
@@ -91,7 +91,11 @@ const Navigation = () => {
 				onClick={() => {
 					setOpenNavigation((prevValue) => !prevValue);
 				}}>
-				{openNavigation ? <X /> : <Menu />}
+				{openNavigation ? (
+					<X className="size-6" />
+				) : (
+					<Menu className="size-6" />
+				)}
 			</Button>
 		</nav>
 	);
