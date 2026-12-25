@@ -11,4 +11,9 @@ export default defineConfig({
 			"@": path.resolve(import.meta.dirname, "./src"),
 		},
 	},
+	server: {
+		proxy: {
+			"/api": "https://lesson-note-sharing-website.onrender.com/api/v1",
+		},
+	},
 });

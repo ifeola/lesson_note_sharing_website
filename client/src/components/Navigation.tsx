@@ -42,7 +42,7 @@ const Navigation = () => {
 					}>
 					<BookOpen className="size-6" />
 				</div>
-				<h3 className="text-h3 font-bold">Lesson Library</h3>
+				<h3 className="text-h3 font-bold">NoteNest</h3>
 			</Link>
 			<ul className="hidden md:flex items-center gap-6">
 				{nav_items.map((item) => {

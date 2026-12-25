@@ -6,7 +6,7 @@ export const rawApiUrl = (
 	"https://lesson-note-sharing-website.onrender.com/api/v1"
 ).replace(/\/+$/, "");
 
-const API_URL = rawApiUrl.endsWith("/api/v1")
+export const API_URL = rawApiUrl.endsWith("/api/v1")
 	? rawApiUrl
 	: `${rawApiUrl}/api/v1`;
 
