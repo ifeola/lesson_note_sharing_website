@@ -8,6 +8,7 @@ export const rawApiUrl = (
 
 const api = axios.create({
 	baseURL: rawApiUrl,
+	withCredentials: true,
 });
 
 export default api;
