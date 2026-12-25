@@ -11,59 +11,18 @@ import NoteCard from "@/components/NoteCard";
 import api from "@/api/api";
 import apiPaths from "@/api/apiPaths";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-// import type { AxiosError } from "axios";
+import type { AxiosError } from "axios";
 import type { note } from "@/types/types";
 import LoadingCard from "@/components/LoadingCard";
 import Hero from "@/components/Hero";
 import Search from "@/components/Search";
-// import { Button } from "@/components/ui/button";
 
 const HomePage = () => {
-	// const classes = [
-	// 	{
-	// 		id: 20001,
-	// 		name: "JSS 1",
-	// 		type: "junior",
-	// 		to: "/jss1",
-	// 	},
-	// 	{
-	// 		id: 20002,
-	// 		name: "JSS 2",
-	// 		type: "junior",
-	// 		to: "/jss2",
-	// 	},
-	// 	{
-	// 		id: 20003,
-	// 		name: "JSS 3",
-	// 		type: "junior",
-	// 		to: "/jss3",
-	// 	},
-	// 	{
-	// 		id: 20004,
-	// 		name: "SSS 1",
-	// 		type: "senior",
-	// 		to: "/sss1",
-	// 	},
-	// 	{
-	// 		id: 20006,
-	// 		name: "SSS 2",
-	// 		type: "senior",
-	// 		to: "/sss2",
-	// 	},
-	// 	{
-	// 		id: 20006,
-	// 		name: "SSS 3",
-	// 		type: "senior",
-	// 		to: "/sss3",
-	// 	},
-	// ];
-
 	const {
 		data: classesData,
 		isPending: isClassesPending,
 		isError: isClassesError,
-		// error: classesError,
-		// refetch: refetchFilters,
+		error: classesError,
 	} = useQuery({
 		queryKey: ["classes"],
 		queryFn: async () => {
@@ -83,18 +42,18 @@ const HomePage = () => {
 		placeholderData: keepPreviousData,
 	});
 
-	// if (isClassesError) {
-	// 	const status = (classesError as AxiosError)?.response?.status;
-	// 	const message =
-	// 		status === 404
-	// 			? "No classes were found"
-	// 			: "Failed to load classes. Please try again later.";
-	// 	return (
-	// 		<div className="flex w-full flex-col items-center justify-center gap-3 py-20 animate-in fade-in-0 duration-500 fill-mode-both">
-	// 			<p className="text-sm text-muted-foreground">{message}</p>
-	// 		</div>
-	// 	);
-	// }
+	if (isClassesError) {
+		const status = (classesError as AxiosError)?.response?.status;
+		const message =
+			status === 404
+				? "No classes were found"
+				: "Failed to load classes. Please try again later.";
+		return (
+			<div className="flex w-full flex-col items-center justify-center gap-3 py-20 animate-in fade-in-0 duration-500 fill-mode-both">
+				<p className="text-sm text-muted-foreground">{message}</p>
+			</div>
+		);
+	}
 	return (
 		<div className="pt-24 md:pt-32">
 			<section>
