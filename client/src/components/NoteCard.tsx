@@ -1,4 +1,4 @@
-import { API_URL, rawApiUrl } from "@/api/api";
+import { API_URL } from "@/api/api";
 import type { note } from "@/types/types";
 import { file_type, size } from "@/utils/utils";
 import { FileText } from "lucide-react";
