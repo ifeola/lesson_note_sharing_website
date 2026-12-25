@@ -1,4 +1,4 @@
-import { API_URL } from "@/api/api";
+import { API_URL, rawApiUrl } from "@/api/api";
 import type { note } from "@/types/types";
 import { file_type, size } from "@/utils/utils";
 import { FileText } from "lucide-react";
@@ -18,7 +18,7 @@ const NoteCard = ({ note }: { note: note }) => {
 			<div>
 				<h4 className="text-h4 md:text-h4 line-clamp-2">
 					<Link
-						to={`/notes/${note.id}/view`}
+						to={`${API_URL}/notes/${note.id}/view`}
 						className="after:absolute after:inset-0">
 						{note.title?.split("_").join(" ")}
 					</Link>
