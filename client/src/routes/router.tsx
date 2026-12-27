@@ -1,4 +1,5 @@
 import Layout from "@/layouts/Layout";
+import Admin from "@/pages/Admin";
 import Class from "@/pages/Class";
 import HomePage from "@/pages/Homepage";
 import NotFound from "@/pages/NotFound";
@@ -18,6 +19,10 @@ const router = createBrowserRouter([
 			{
 				path: "/notes/:id/view",
 				Component: PdfPreview,
+			},
+			{
+				path: "/admin/upload",
+				Component: Admin,
 			},
 		],
 	},

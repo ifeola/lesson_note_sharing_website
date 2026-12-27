@@ -41,7 +41,7 @@ const Hero = ({
 					{children}
 				</div>
 				<div className="bg-dots">
-					<img src={hero_img} alt="" />
+					<img src={hero_img} alt="" className="max-w-full" />
 				</div>
 			</div>
 		</div>

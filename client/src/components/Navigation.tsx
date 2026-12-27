@@ -26,7 +26,7 @@ const Navigation = () => {
 		{
 			id: 10002,
 			name: "Teacher area",
-			to: "teacher_area",
+			to: "/admin/upload",
 			icon: Upload,
 		},
 	];
