@@ -14,11 +14,11 @@ type Upload = {
 };
 
 const Admin = () => {
-	const [fortData, setFormData] = useState({
-		description: "",
-		class_id: "",
-		subject_id: "",
-	});
+	// const [fortData, setFormData] = useState({
+	// 	description: "",
+	// 	class_id: "",
+	// 	subject_id: "",
+	// });
 	const [files, setFiles] = useState<Upload[]>([]);
 
 	return (
@@ -59,7 +59,7 @@ const Admin = () => {
 											size={f.size}
 											status={f.status}
 											progress={100}
-                      chunks={20}
+											chunks={20}
 											onRemove={() =>
 												setFiles((all) => all.filter((x) => x.id !== f.id))
 											}
