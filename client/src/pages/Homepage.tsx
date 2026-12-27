@@ -73,24 +73,23 @@ const HomePage = () => {
 					<div className="mt-4">
 						{isClassesPending ? (
 							<div className="grid-template">
-								{Array.from({ length: 6 }).map((_) => {
+								{Array.from({ length: 6 }).map((_, i) => {
 									return (
 										<div
 											className="animate-pulse grid-template"
-											aria-busy="true">
-											{Array.from({ length: 6 }).map((_, i) => (
-												<div key={i} className="panel">
-													<Card>
-														<CardHeader className="flex items-center justify-between border-b border-border">
-															<div className="h-4 w-16 rounded bg-muted" />
-															<div className="size-6 rounded bg-muted" />
-														</CardHeader>
-														<CardContent>
-															<div className="mt-10 h-9 w-24 rounded bg-muted" />
-														</CardContent>
-													</Card>
-												</div>
-											))}
+											aria-busy="true"
+											key={i}>
+											<div className="panel">
+												<Card>
+													<CardHeader className="flex items-center justify-between border-b border-border">
+														<div className="h-4 w-16 rounded bg-muted" />
+														<div className="size-6 rounded bg-muted" />
+													</CardHeader>
+													<CardContent>
+														<div className="mt-10 h-9 w-24 rounded bg-muted" />
+													</CardContent>
+												</Card>
+											</div>
 										</div>
 									);
 								})}
@@ -140,8 +139,8 @@ const HomePage = () => {
 					<div className="mt-4">
 						{isNotesPending ? (
 							<div className="grid-template">
-								{Array.from({ length: 6 }).map((_) => {
-									return <LoadingCard />;
+								{Array.from({ length: 6 }).map((_, i) => {
+									return <LoadingCard key={i} />;
 								})}
 							</div>
 						) : (
