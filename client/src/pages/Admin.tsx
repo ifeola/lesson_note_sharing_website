@@ -9,19 +9,20 @@ import {
 	FileDropzoneList,
 	formatBytes,
 } from "@/components/ui/notchset/file-dropzone";
-import {
-	Select,
-	SelectContent,
-	SelectItem,
-	SelectTrigger,
-	SelectValue,
-} from "@/components/ui/notchset/select";
 import type { Cls, Subject } from "@/types/types";
 import { size } from "@/utils/utils";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 import { AlertCircle, CheckCircle2, X } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import {
+	Select,
+	SelectContent,
+	SelectGroup,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@/components/ui/select";
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 const ACCEPTED_EXTENSIONS = [".pdf", ".docx"];
@@ -61,7 +62,7 @@ const Admin = () => {
 		queryKey: ["classes"],
 		queryFn: async () => {
 			const response = await api.get(apiPaths.classes.GET_CLASSES);
-			return (response.data?.classes ?? []) as Cls[];
+			return (response?.data?.classes ?? []) as Cls[];
 		},
 		staleTime: 1000 * 60 * 5,
 	});
@@ -75,7 +76,7 @@ const Admin = () => {
 		queryKey: ["subjects"],
 		queryFn: async () => {
 			const response = await api.get(apiPaths.subjects.GET_SUBJECTS);
-			return (response.data?.subjects ?? []) as Subject[];
+			return (response?.data?.subjects ?? []) as Subject[];
 		},
 		staleTime: 1000 * 60 * 5,
 	});
@@ -101,6 +102,7 @@ const Admin = () => {
 		value: subject.id,
 		label: subject.name,
 	}));
+
 	const selectedClass = classes.find((cls) => cls.id === fields.class_id);
 	const selectedSubject = subjects.find((s) => s.id === fields.subject_id);
 
@@ -193,7 +195,7 @@ const Admin = () => {
 				},
 			});
 
-			const uploadedTitle = response.data?.note?.title || title || file.name;
+			const uploadedTitle = response.data?.note?.title || file.name || title;
 			setProgress(100);
 			setStatus("idle");
 			setFile(null);
@@ -296,29 +298,27 @@ const Admin = () => {
 							</FileDropzoneList>
 						)}
 
-						<div className="grid sm:grid-cols-2 gap-4">
-							<div className="space-y-1.5">
-								<label
-									htmlFor="note-title"
-									className="eyebrow text-forest block">
-									Title{" "}
-									<span className="normal-case tracking-normal text-brown-muted">
-										(optional)
-									</span>
-								</label>
-								<Input
-									id="note-title"
-									value={fields.title}
-									onChange={(e) =>
-										setFields((prev) => ({ ...prev, title: e.target.value }))
-									}
-									placeholder="e.g. Algebra revision notes"
-									maxLength={200}
-									disabled={isUploading}
-									className="h-11 rounded-md border-2 border-forest bg-cream px-3 text-base text-forest placeholder:text-brown-muted/70 focus-visible:border-forest focus-visible:ring-forest/25"
-								/>
-							</div>
+						<div className="space-y-1.5">
+							<label htmlFor="note-title" className="eyebrow text-forest block">
+								Title{" "}
+								<span className="normal-case tracking-normal text-brown-muted">
+									(optional)
+								</span>
+							</label>
+							<Input
+								id="note-title"
+								value={fields.title}
+								onChange={(e) =>
+									setFields((prev) => ({ ...prev, title: e.target.value }))
+								}
+								placeholder="e.g. Algebra revision notes"
+								maxLength={200}
+								disabled={isUploading}
+								className="h-10 rounded-sm px-3 text-base text-forest placeholder:text-brown-muted/70 focus-visible:border-forest focus-visible:ring-forest/25"
+							/>
+						</div>
 
+						<div className="grid sm:grid-cols-2 gap-4">
 							<div className="space-y-1.5">
 								<span className="eyebrow text-forest block">Class</span>
 								{isClassesPending ? (
@@ -353,67 +353,77 @@ const Admin = () => {
 											}))
 										}
 										disabled={isUploading}>
-										<SelectTrigger aria-label="Class" disabled={isUploading}>
+										<SelectTrigger
+											aria-label="Class"
+											disabled={isUploading}
+											className="w-full h-24">
 											<SelectValue placeholder="Select a class" />
 										</SelectTrigger>
 										<SelectContent>
-											{classes.map((cls) => (
-												<SelectItem key={cls.id} value={cls.id}>
-													{cls.name.toUpperCase()}
-												</SelectItem>
-											))}
+											<SelectGroup>
+												{classes.map((cls) => (
+													<SelectItem key={cls.id} value={cls.id}>
+														{cls.name.toUpperCase()}
+													</SelectItem>
+												))}
+											</SelectGroup>
 										</SelectContent>
 									</Select>
 								)}
 							</div>
-						</div>
 
-						<div className="space-y-1.5">
-							<span className="eyebrow text-forest block">Subject</span>
-							{isSubjectsPending ? (
-								<div
-									className="h-10 animate-pulse rounded-sm bg-sand-deep"
-									aria-label="Loading subjects"
-								/>
-							) : isSubjectsError ? (
-								<div
-									role="alert"
-									className="flex items-center justify-between gap-2 border border-danger/40 bg-danger/5 px-3 py-2 text-sm text-danger">
-									<span>Couldn't load subjects.</span>
-									<button
-										type="button"
-										onClick={() => void refetchSubjects()}
-										className="font-semibold underline cursor-pointer">
-										Retry
-									</button>
-								</div>
-							) : subjects.length === 0 ? (
-								<p className="text-sm text-brown-muted">
-									No subjects are available yet.
-								</p>
-							) : (
-								<Select
-									items={subjectItems}
-									value={fields.subject_id}
-									onValueChange={(value) =>
-										setFields((prev) => ({
-											...prev,
-											subject_id: value ?? "",
-										}))
-									}
-									disabled={isUploading}>
-									<SelectTrigger aria-label="Subject" disabled={isUploading}>
-										<SelectValue placeholder="Select a subject" />
-									</SelectTrigger>
-									<SelectContent>
-										{subjects.map((subject) => (
-											<SelectItem key={subject.id} value={subject.id}>
-												{subject.name}
-											</SelectItem>
-										))}
-									</SelectContent>
-								</Select>
-							)}
+							<div className="space-y-1.5">
+								<span className="eyebrow text-forest block">Subject</span>
+								{isSubjectsPending ? (
+									<div
+										className="h-10 animate-pulse rounded-sm bg-sand-deep"
+										aria-label="Loading subjects"
+									/>
+								) : isSubjectsError ? (
+									<div
+										role="alert"
+										className="flex items-center justify-between gap-2 border border-danger/40 bg-danger/5 px-3 py-2 text-sm text-danger">
+										<span>Couldn't load subjects.</span>
+										<button
+											type="button"
+											onClick={() => void refetchSubjects()}
+											className="font-semibold underline cursor-pointer">
+											Retry
+										</button>
+									</div>
+								) : subjects.length === 0 ? (
+									<p className="text-sm text-brown-muted">
+										No subjects are available yet.
+									</p>
+								) : (
+									<Select
+										items={subjectItems}
+										value={fields.subject_id}
+										onValueChange={(value) =>
+											setFields((prev) => ({
+												...prev,
+												subject_id: value ?? "",
+											}))
+										}
+										disabled={isUploading}>
+										<SelectTrigger
+											aria-label="Subject"
+											disabled={isUploading}
+											className="w-full h-24">
+											<SelectValue placeholder="Select a subject" />
+										</SelectTrigger>
+										<SelectContent>
+											<SelectGroup>
+												{subjects.map((subject) => (
+													<SelectItem key={subject.id} value={subject.id}>
+														{subject.name}
+													</SelectItem>
+												))}
+											</SelectGroup>
+										</SelectContent>
+									</Select>
+								)}
+							</div>
 						</div>
 
 						<div className="space-y-1.5">
@@ -438,7 +448,7 @@ const Admin = () => {
 								rows={3}
 								maxLength={1000}
 								disabled={isUploading}
-								className="min-h-24 rounded-md border-2 border-forest bg-cream px-3 py-2 text-base text-forest placeholder:text-brown-muted/70 focus-visible:border-forest focus-visible:ring-forest/25"
+								className="min-h-24 rounded-sm px-3 py-2 text-base text-forest placeholder:text-brown-muted/70 focus-visible:border-forest focus-visible:ring-forest/25"
 							/>
 						</div>
 
