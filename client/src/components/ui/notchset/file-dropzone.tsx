@@ -1,5 +1,3 @@
-"use client";
-
 /**
  * File Dropzone (Notchset) v1.0.0 · Beautiful UI
  * Docs: https://beautiful-ui.dev/components/file-dropzone

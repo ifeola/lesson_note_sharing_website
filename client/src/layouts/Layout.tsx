@@ -4,10 +4,10 @@ import { Outlet } from "react-router";
 
 const Layout = () => {
 	return (
-		<div>
+		<div className="min-h-svh flex flex-col bg-sand">
 			<Header />
-			<main className="w-full px-4 md:px-0 flex items-center justify-center">
-				<div className="md:w-11/12">
+			<main className="w-full px-4 md:px-0 flex-1 flex justify-center">
+				<div className="w-full md:w-11/12">
 					<Outlet />
 				</div>
 			</main>

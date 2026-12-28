@@ -3,42 +3,75 @@ import type { note } from "@/types/types";
 import { file_type, size } from "@/utils/utils";
 import { FileText } from "lucide-react";
 import { Link } from "react-router";
+import { SkeletonRoot, SkeletonSlot } from "./ui/notchset/skeleton";
 
-const NoteCard = ({ note }: { note: note }) => {
+const NoteCard = ({ note }: { note?: note }) => {
+	const displayTitle = note?.title?.split("_").join(" ");
+
 	return (
-		<div className="panel bg-background transition-all p-4 relative">
+		<SkeletonRoot
+			loading={!note}
+			className="panel bg-background transition-all p-4 relative [--notchset-rule:var(--color-sand-deep)]">
+			{/* whole-card link: sits outside the slots so they can't clip it */}
+			{note && (
+				<Link
+					to={`/notes/${note.id}/view`}
+					aria-label={`View ${displayTitle}`}
+					className="absolute inset-0 z-1 focus-visible:outline-2 focus-visible:outline-ring"
+				/>
+			)}
+
 			<div className="flex items-center justify-between gap-4 mb-4">
-				<span className="size-8 bg-accent/50 border border-brown-muted/50 rounded-sm grid place-content-center">
-					<FileText />
-				</span>
-				<span className="eyebrow bg-accent/50 py-0.5 px-1 border border-brown-muted/50 rounded-sm">
-					{file_type(note) ? "pdf" : "docx"}
-				</span>
-			</div>
-			<div>
-				<h4 className="text-h4 md:text-h4 line-clamp-2">
-					<Link
-						to={`${API_URL}/notes/${note.id}/view`}
-						className="after:absolute after:inset-0">
-						{note.title?.split("_").join(" ")}
-					</Link>
-				</h4>
-				<p className="text-copy-mobile md:text-copy my-2 line-clamp-2 capitalize">
-					{note?.description}
-				</p>
-				<span className="meta">
-					{note?.subject_name} · {size(note?.size)}
-				</span>
+				<SkeletonSlot height={32} bar={32} width="32%">
+					<span className="size-8 shrink-0 bg-accent/50 border border-brown-muted/50 rounded-sm grid place-content-center">
+						<FileText />
+					</span>
+				</SkeletonSlot>
+				<SkeletonSlot height={24} bar={24} width={44}>
+					<span className="eyebrow bg-accent/50 py-0.5 px-1 border border-brown-muted/50 rounded-sm">
+						{note && file_type(note) ? "pdf" : "docx"}
+					</span>
+				</SkeletonSlot>
 			</div>
 
-			<div>
-				<a
-					href={`${API_URL}/notes/${note.id}/download`}
-					className="relative z-10 block mt-3 text-center pressable panel transition-all cursor-pointer w-full py-1">
-					Download Note
-				</a>
+			<SkeletonSlot height={72} bar={22} width="80%" className="h-10">
+				<h4 className="text-h4 line-clamp-2 self-start">{displayTitle}</h4>
+			</SkeletonSlot>
+
+			<div className="my-2">
+				<SkeletonSlot height={48} bar={32} width="100%">
+					<p className="text-copy-mobile md:text-copy line-clamp-2 capitalize self-start">
+						{note?.description}
+					</p>
+				</SkeletonSlot>
 			</div>
-		</div>
+
+			<SkeletonSlot height={20} bar={12} width="50%">
+				<span className="meta min-w-0 truncate">
+					{note ? `${note.subject_name} · ${size(note.size)}` : ""}
+				</span>
+			</SkeletonSlot>
+
+			<div className="mt-3">
+				<SkeletonSlot
+					height={44}
+					bar={36}
+					width="calc(100% - 6px)"
+					className="z-10">
+					{note ? (
+						<a
+							href={`${API_URL}/notes/${note.id}/download`}
+							className="ml-0.5 block w-[calc(100%-6px)] text-center pressable panel transition-all cursor-pointer py-1">
+							Download Note
+						</a>
+					) : (
+						<span className="ml-0.5 block w-[calc(100%-6px)] py-1 opacity-0">
+							Download Note
+						</span>
+					)}
+				</SkeletonSlot>
+			</div>
+		</SkeletonRoot>
 	);
 };
 

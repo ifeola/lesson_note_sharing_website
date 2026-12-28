@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+
 const Badge = ({
 	content,
 	className,
@@ -5,7 +7,7 @@ const Badge = ({
 	content: string;
 	className?: string;
 }) => {
-	return <span className={`eyebrow ${className}`}>{content}</span>;
+	return <span className={cn("eyebrow", className)}>{content}</span>;
 };
 
 export default Badge;
