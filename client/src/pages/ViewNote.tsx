@@ -49,25 +49,25 @@ const PdfPreview = () => {
 
 	return (
 		<section className="pt-24 md:pt-32 pb-section">
-			<div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-				<div className="flex items-center gap-3">
-					<Link
-						to="/"
-						className="panel bg-background px-3 py-2 flex items-center gap-2 text-link font-semibold text-forest transition-colors hover:bg-forest hover:text-cream">
-						<ArrowLeft className="size-4" /> Back to library
-					</Link>
-					<h1 className="text-h3-mobile md:text-h3 font-semibold flex items-center gap-2">
+			<div className="mb-4">
+				<Link
+					to="/"
+					className="panel bg-background px-3 py-2 flex items-center flex-nowrap gap-2 text-link font-semibold text-forest transition-colors hover:bg-forest hover:text-cream w-fit mb-4">
+					<ArrowLeft className="size-4" /> Back to library
+				</Link>
+				<div className="flex justify-between items-center gap-3">
+					<h3 className="text-h3 font-semibold flex items-center gap-2">
 						<FileText className="size-5 hidden sm:block" /> Note preview
-					</h1>
-				</div>
+					</h3>
 
-				{noteId && (
-					<a
-						href={downloadUrl}
-						className="panel pressable bg-forest text-cream px-4 py-2 flex items-center gap-2 text-link font-semibold">
-						<Download className="size-4" /> Download
-					</a>
-				)}
+					{noteId && (
+						<a
+							href={downloadUrl}
+							className="panel pressable bg-forest text-cream px-4 py-2 flex items-center gap-2 text-link font-semibold">
+							<Download className="size-4" /> Download
+						</a>
+					)}
+				</div>
 			</div>
 
 			<div
