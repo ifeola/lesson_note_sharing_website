@@ -81,9 +81,7 @@ const uploadFile = async (req: Request, res: Response, next: NextFunction) => {
 	const subject_id = body.subject_id;
 
 	if (!class_id || !subject_id) {
-		return next(
-			new BadRequestError("class_id and subject_id are required"),
-		);
+		return next(new BadRequestError("class_id and subject_id are required"));
 	}
 	if (!isUuid(class_id) || !isUuid(subject_id)) {
 		return next(

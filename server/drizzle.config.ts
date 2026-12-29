@@ -7,4 +7,5 @@ export default defineConfig({
 	dbCredentials: {
 		url: process.env.SUPABASE_URL!,
 	},
+	verbose: true,
 });

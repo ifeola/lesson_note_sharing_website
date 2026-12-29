@@ -3,6 +3,8 @@ import cors, { type CorsOptions } from "cors";
 import errorHandler from "./middleware/errorHandler.ts";
 import router from "./routes/index.ts";
 import helmet from "helmet";
+import { toNodeHandler } from "better-auth/node";
+import auth from "./utils/auth.ts";
 
 const app: Express = express();
 
