@@ -1,7 +1,8 @@
 import Layout from "@/layouts/Layout";
-import Admin from "@/pages/Admin";
+// import Admin from "@/pages/Admin";
 import Class from "@/pages/Class";
 import HomePage from "@/pages/Homepage";
+import Login from "@/pages/Login";
 import NotFound from "@/pages/NotFound";
 import PdfPreview from "@/pages/ViewNote";
 import { createBrowserRouter } from "react-router";
@@ -22,7 +23,7 @@ const router = createBrowserRouter([
 			},
 			{
 				path: "/admin/upload",
-				Component: Admin,
+				Component: Login,
 			},
 		],
 	},

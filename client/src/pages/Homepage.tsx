@@ -137,13 +137,11 @@ const HomePage = () => {
 														{isJuniorClass(cls.name) ? "junior" : "senior"}
 													</CardTitle>
 													<CardAction>
-														<ArrowDown className="rotate-[225deg]" />
+														<ArrowDown className="rotate-225" />
 													</CardAction>
 												</CardHeader>
 												<CardContent>
-													<p className="text-3xl mt-10 uppercase">
-														{cls.name}
-													</p>
+													<p className="text-3xl mt-10 uppercase">{cls.name}</p>
 												</CardContent>
 											</Card>
 										</Link>
