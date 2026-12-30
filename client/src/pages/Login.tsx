@@ -6,7 +6,7 @@ import { EyeOff, Lock, User } from "lucide-react";
 const Login = () => {
 	return (
 		<section className="pt-24 md:pt-32 flex place-content-center">
-			<div className="border border-forest/25 rounded-sm max-w-xl p-12 w-full">
+			<div className="border border-forest/25 rounded-sm max-w-xl p-2 md:p-12 w-full">
 				<h2 className="text-h2 capitalize mb-6 text-forest">Sign in</h2>
 				<form className="grid gap-6">
 					<Input
