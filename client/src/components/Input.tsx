@@ -23,10 +23,12 @@ const Input = ({
 	return (
 		<Field className="max-w-full">
 			{children}
-			<InputGroup>
+			<InputGroup className="h-11 md:h-12 rounded-md border-2 border-forest bg-background px-1">
 				<InputGroupInput placeholder={placeholder} type={type} name={name} />
-				<InputGroupAddon>{icon}</InputGroupAddon>
-				<InputGroupAddon align="inline-end">{rightIcon}</InputGroupAddon>
+				<InputGroupAddon className="text-forest">{icon}</InputGroupAddon>
+				<InputGroupAddon align="inline-end" className="text-brown-muted">
+					{rightIcon}
+				</InputGroupAddon>
 			</InputGroup>
 		</Field>
 	);

@@ -6,6 +6,7 @@ import LoadingCard from "@/components/LoadingCard";
 import NoNotes from "@/components/NoNote";
 import NoteCard from "@/components/NoteCard";
 import Search from "@/components/Search";
+import Section from "@/components/Section";
 import type { Cls, note } from "@/types/types";
 import { isJuniorClass } from "@/utils/utils";
 import { useQuery } from "@tanstack/react-query";
@@ -71,86 +72,98 @@ const Class = () => {
 			: "Class notes and guides";
 
 	return (
-		<section className="pt-24 md:pt-32">
-			<Hero
-				isLoading={isPending}
-				badge={cls ? (isJuniorClass(cls.name) ? "junior" : "senior") : undefined}
-				title={heroTitle}
-				copy="Browse notes and practice guides"
-			/>
+		<div className="pt-16 md:pt-20">
+			<Section className="bg-forest p-4 py-section">
+				<Hero
+					isLoading={isPending}
+					badge={
+						cls ? (isJuniorClass(cls.name) ? "junior" : "senior") : undefined
+					}
+					title={heroTitle}
+					copy="Browse notes and practice guides">
+					<Search
+						value={query}
+						onChange={setQuery}
+						disabled={isPending || isError}
+						placeholder="Search this class..."
+						aria-label="Search notes in this class"
+						className="mt-3 md:mt-6 text-forest"
+					/>
+				</Hero>
+			</Section>
 
-			<div className="grid md:grid-cols-3 md:items-center md:justify-between mt-section mb-3 gap-2">
-				<div className="md:col-span-2 flex items-center gap-4">
-					<h3 className="text-h3-mobile md:text-h3 font-semibold">
-						Available notes
-					</h3>
-					{!isError && (
-						<Badge
-							className="bg-tan text-forest px-1 py-0.5 border border-forest capitalize"
-							content={
-								isPending
-									? "loading…"
-									: `${filteredNotes.length}${normalizedQuery ? " matching" : ""} note${filteredNotes.length === 1 ? "" : "s"}`
-							}
-						/>
+			<Section className="bg-forest p-4 py-section">
+				<div className="flex flex-wrap items-end justify-between gap-4">
+					<div className="flex flex-wrap items-center gap-4">
+						<h3 className="text-h3-mobile md:text-h3 font-semibold text-cream">
+							Available notes
+						</h3>
+						{!isError && (
+							<Badge
+								className="bg-tan text-forest px-1 py-0.5 border border-forest capitalize"
+								content={
+									isPending
+										? "loading…"
+										: `${filteredNotes.length}${normalizedQuery ? " matching" : ""} note${filteredNotes.length === 1 ? "" : "s"}`
+								}
+							/>
+						)}
+					</div>
+				</div>
+
+				<div className="mt-4">
+					{isPending ? (
+						<div
+							className="mt-8 grid gap-4 md:gap-px max-sm:mt-5 sm:grid-cols-2 lg:grid-cols-3"
+							aria-busy="true">
+							{Array.from({ length: 6 }).map((_, i) => {
+								return <LoadingCard key={i} />;
+							})}
+						</div>
+					) : isError ? (
+						<div className="panel p-6 text-center" role="alert">
+							<p className="text-copy text-brown-muted">
+								{status === 404
+									? "This class could not be found."
+									: "Couldn't load notes. Please try again."}
+							</p>
+							<div className="mt-4 flex flex-wrap justify-center gap-3">
+								{status !== 404 && (
+									<button
+										type="button"
+										onClick={() => void refetch()}
+										className="pressable border-2 border-forest bg-forest text-cream shadow-hard-sm px-4 py-2 text-link font-semibold cursor-pointer">
+										Try again
+									</button>
+								)}
+								<Link
+									to="/"
+									className="panel pressable px-4 py-2 text-link font-semibold text-forest">
+									Back to library
+								</Link>
+							</div>
+						</div>
+					) : notes.length === 0 ? (
+						<div className="panel">
+							<NoNotes />
+						</div>
+					) : filteredNotes.length === 0 ? (
+						<div className="panel">
+							<NoNotes
+								title="No matching notes"
+								description={`No notes match “${query.trim()}”. Try a different search.`}
+							/>
+						</div>
+					) : (
+						<div className="mt-8 grid gap-4 md:gap-px max-sm:mt-5 sm:grid-cols-2 lg:grid-cols-3">
+							{filteredNotes.map((note) => {
+								return <NoteCard key={note.id} note={note} />;
+							})}
+						</div>
 					)}
 				</div>
-				<Search
-					value={query}
-					onChange={setQuery}
-					disabled={isPending || isError}
-					placeholder="Search this class..."
-					aria-label="Search notes in this class"
-					className="md:col-span-1"
-				/>
-			</div>
-
-			<div className="panel bg-background overflow-hidden p-4 mb-section">
-				{isPending ? (
-					<div className="grid-template" aria-busy="true">
-						{Array.from({ length: 6 }).map((_, i) => {
-							return <LoadingCard key={i} />;
-						})}
-					</div>
-				) : isError ? (
-					<div className="py-10 text-center" role="alert">
-						<p className="text-copy text-brown-muted">
-							{status === 404
-								? "This class could not be found."
-								: "Couldn't load notes. Please try again."}
-						</p>
-						<div className="mt-4 flex flex-wrap justify-center gap-3">
-							{status !== 404 && (
-								<button
-									type="button"
-									onClick={() => void refetch()}
-									className="panel bg-forest text-cream px-4 py-2 text-link font-semibold cursor-pointer">
-									Try again
-								</button>
-							)}
-							<Link
-								to="/"
-								className="panel bg-background px-4 py-2 text-link font-semibold">
-								Back to library
-							</Link>
-						</div>
-					</div>
-				) : notes.length === 0 ? (
-					<NoNotes />
-				) : filteredNotes.length === 0 ? (
-					<NoNotes
-						title="No matching notes"
-						description={`No notes match “${query.trim()}”. Try a different search.`}
-					/>
-				) : (
-					<div className="grid-template">
-						{filteredNotes.map((note) => {
-							return <NoteCard key={note.id} note={note} />;
-						})}
-					</div>
-				)}
-			</div>
-		</section>
+			</Section>
+		</div>
 	);
 };
 

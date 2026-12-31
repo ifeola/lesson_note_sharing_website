@@ -92,19 +92,23 @@ const HomePage = () => {
 				</h3>
 				<div className="mt-4">
 					{isClassesPending ? (
-						<div className="grid-template" aria-busy="true">
+						<div
+							className="mt-8 grid gap-4 md:gap-px max-sm:mt-5 sm:grid-cols-2 lg:grid-cols-3"
+							aria-busy="true">
 							{Array.from({ length: 6 }).map((_, i) => {
 								return (
-									<div
-										className="panel animate-pulse bg-background p-4"
+									<Card
+										className="animate-pulse bg-cream"
 										key={i}
 										aria-hidden="true">
-										<div className="flex items-center justify-between border-b-2 border-forest/15 pb-3">
-											<div className="h-5 w-16 rounded-sm bg-sand-deep" />
-											<div className="size-5 rounded-sm bg-sand-deep" />
-										</div>
-										<div className="mt-8 mb-2 h-9 w-24 rounded-sm bg-sand-deep" />
-									</div>
+										<CardHeader className="flex items-center justify-between border-b border-border">
+											<div className="h-5 w-14 rounded-sm bg-sand-deep" />
+											<div className="size-4 rounded-sm bg-sand-deep" />
+										</CardHeader>
+										<CardContent>
+											<div className="mt-10 h-9 w-24 rounded-sm bg-sand-deep" />
+										</CardContent>
+									</Card>
 								);
 							})}
 						</div>
@@ -116,7 +120,7 @@ const HomePage = () => {
 							<button
 								type="button"
 								onClick={() => void refetchClasses()}
-								className="mt-4 panel bg-forest text-cream px-4 py-2 text-link font-semibold cursor-pointer">
+								className="mt-4 pressable border-2 border-forest bg-forest text-cream shadow-hard-sm px-4 py-2 text-link font-semibold cursor-pointer">
 								Try again
 							</button>
 						</div>
@@ -167,7 +171,9 @@ const HomePage = () => {
 				</div>
 				<div className="mt-4">
 					{isNotesPending ? (
-						<div className="grid-template" aria-busy="true">
+						<div
+							className="mt-8 grid gap-4 md:gap-px max-sm:mt-5 sm:grid-cols-2 lg:grid-cols-3"
+							aria-busy="true">
 							{Array.from({ length: 6 }).map((_, i) => {
 								return <NoteCard key={i} />;
 							})}
@@ -180,7 +186,7 @@ const HomePage = () => {
 							<button
 								type="button"
 								onClick={() => void refetchNotes()}
-								className="mt-4 panel bg-forest text-cream px-4 py-2 text-link font-semibold cursor-pointer">
+								className="mt-4 pressable border-2 border-forest bg-forest text-cream shadow-hard-sm px-4 py-2 text-link font-semibold cursor-pointer">
 								Try again
 							</button>
 						</div>

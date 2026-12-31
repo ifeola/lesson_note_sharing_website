@@ -1,6 +1,7 @@
 import api from "@/api/api";
 import apiPaths from "@/api/apiPaths";
 import Hero from "@/components/Hero";
+import Section from "@/components/Section";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -223,15 +224,18 @@ const Admin = () => {
 		Boolean(fields.subject_id);
 
 	return (
-		<section className="pt-24 md:pt-32">
-			<Hero
-				copy="Share lesson notes with your class."
-				title="Upload a note"
-				badge="teacher area"
-			/>
+		<div className="pt-16 md:pt-20">
+			<Section className="bg-forest p-4 py-section">
+				<Hero
+					copy="Share lesson notes with your class."
+					title="Upload a note"
+					badge="teacher area"
+				/>
+			</Section>
 
-			<div className="grid md:grid-cols-3 gap-4 my-section items-start">
-				<div className="panel bg-background md:col-span-2 p-4 md:p-6">
+			<Section className="bg-cream/90 backdrop-blur-md p-4 py-section">
+				<div className="grid md:grid-cols-3 gap-4 items-start">
+					<div className="panel md:col-span-2 p-4 md:p-6">
 					<h3 className="text-h3 mb-4">Note details</h3>
 					<form onSubmit={handleSubmit} className="space-y-5" noValidate>
 						<FileDropzone
@@ -314,7 +318,7 @@ const Admin = () => {
 								placeholder="e.g. Algebra revision notes"
 								maxLength={200}
 								disabled={isUploading}
-								className="h-10 rounded-sm px-3 text-base text-forest placeholder:text-brown-muted/70 focus-visible:border-forest focus-visible:ring-forest/25"
+								className="h-11 md:h-12 rounded-md border-2 border-forest bg-cream px-3 text-base text-forest placeholder:text-brown-muted/70 focus-visible:border-forest focus-visible:ring-forest/25"
 							/>
 						</div>
 
@@ -323,7 +327,7 @@ const Admin = () => {
 								<span className="eyebrow text-forest block">Class</span>
 								{isClassesPending ? (
 									<div
-										className="h-10 animate-pulse rounded-sm bg-sand-deep"
+										className="h-11 md:h-12 animate-pulse rounded-md bg-sand-deep"
 										aria-label="Loading classes"
 									/>
 								) : isClassesError ? (
@@ -356,7 +360,7 @@ const Admin = () => {
 										<SelectTrigger
 											aria-label="Class"
 											disabled={isUploading}
-											className="w-full h-24">
+											className="w-full h-11 md:h-12 rounded-md border-2 border-forest bg-cream px-3 text-base text-forest focus-visible:border-forest focus-visible:ring-forest/25">
 											<SelectValue placeholder="Select a class" />
 										</SelectTrigger>
 										<SelectContent>
@@ -376,7 +380,7 @@ const Admin = () => {
 								<span className="eyebrow text-forest block">Subject</span>
 								{isSubjectsPending ? (
 									<div
-										className="h-10 animate-pulse rounded-sm bg-sand-deep"
+										className="h-11 md:h-12 animate-pulse rounded-md bg-sand-deep"
 										aria-label="Loading subjects"
 									/>
 								) : isSubjectsError ? (
@@ -409,7 +413,7 @@ const Admin = () => {
 										<SelectTrigger
 											aria-label="Subject"
 											disabled={isUploading}
-											className="w-full h-24">
+											className="w-full h-11 md:h-12 rounded-md border-2 border-forest bg-cream px-3 text-base text-forest focus-visible:border-forest focus-visible:ring-forest/25">
 											<SelectValue placeholder="Select a subject" />
 										</SelectTrigger>
 										<SelectContent>
@@ -448,7 +452,7 @@ const Admin = () => {
 								rows={3}
 								maxLength={1000}
 								disabled={isUploading}
-								className="min-h-24 rounded-sm px-3 py-2 text-base text-forest placeholder:text-brown-muted/70 focus-visible:border-forest focus-visible:ring-forest/25"
+								className="min-h-24 rounded-md border-2 border-forest bg-cream px-3 py-2 text-base text-forest placeholder:text-brown-muted/70 focus-visible:border-forest focus-visible:ring-forest/25"
 							/>
 						</div>
 
@@ -472,7 +476,7 @@ const Admin = () => {
 							<button
 								type="submit"
 								disabled={!canSubmit}
-								className="panel pressable bg-forest text-cream px-5 py-2.5 text-link font-semibold cursor-pointer disabled:pointer-events-none disabled:opacity-50">
+								className="pressable border-2 border-forest bg-forest text-cream shadow-hard-sm px-5 py-2.5 text-link font-semibold cursor-pointer disabled:pointer-events-none disabled:opacity-50">
 								{isUploading
 									? `Uploading… ${Math.round(progress)}%`
 									: "Upload note"}
@@ -481,7 +485,7 @@ const Admin = () => {
 								<button
 									type="button"
 									onClick={resetForm}
-									className="panel bg-background px-4 py-2.5 text-link font-semibold cursor-pointer transition-colors hover:bg-forest hover:text-cream">
+									className="panel pressable px-4 py-2.5 text-link font-semibold text-forest cursor-pointer">
 									Clear form
 								</button>
 							)}
@@ -489,7 +493,7 @@ const Admin = () => {
 					</form>
 				</div>
 
-				<aside className="panel bg-background md:col-span-1 p-4 md:p-6 space-y-4">
+				<aside className="panel md:col-span-1 p-4 md:p-6 space-y-4">
 					<div>
 						<p className="eyebrow text-brown-muted">Upload summary</p>
 						<h3 className="text-h3 mt-1">Ready to share?</h3>
@@ -536,8 +540,9 @@ const Admin = () => {
 						</p>
 					</div>
 				</aside>
-			</div>
-		</section>
+				</div>
+			</Section>
+		</div>
 	);
 };
 
