@@ -125,7 +125,7 @@ const HomePage = () => {
 							No classes are available yet.
 						</p>
 					) : (
-						<div className="mt-8 grid gap-px max-sm:mt-5 sm:grid-cols-2 lg:grid-cols-3">
+						<div className="mt-8 grid gap-4 md:gap-px max-sm:mt-5 sm:grid-cols-2 lg:grid-cols-3">
 							{classes.map((cls) => {
 								return (
 									<Link
@@ -199,7 +199,7 @@ const HomePage = () => {
 							/>
 						</div>
 					) : (
-						<div className="mt-8 grid gap-px max-sm:mt-5 sm:grid-cols-2 lg:grid-cols-3">
+						<div className="mt-8 grid gap-4 md:gap-px max-sm:mt-5 sm:grid-cols-2 lg:grid-cols-3">
 							{filteredNotes.map((note) => {
 								return <NoteCard note={note} key={note.id} />;
 							})}
