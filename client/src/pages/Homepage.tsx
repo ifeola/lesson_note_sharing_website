@@ -69,8 +69,8 @@ const HomePage = () => {
 	}, [notes, normalizedQuery]);
 
 	return (
-		<div className="pt-12 md:pt-20">
-			<section className="border-b-2 border-forest-dark">
+		<div className="pt-16 md:pt-20">
+			<Section className="bg-forest p-4 py-section">
 				<Hero
 					copy="Free lesson notes. Pick your class and download"
 					title="Student Notes Hub"
@@ -81,12 +81,12 @@ const HomePage = () => {
 						onChange={setQuery}
 						placeholder="Search by title, subject or class..."
 						aria-label="Search lesson notes"
-						className="mt-6 text-forest "
+						className="mt-3 md:mt-6 text-forest "
 					/>
 				</Hero>
-			</section>
+			</Section>
 
-			<Section className="bg-cream/90 backdrop-blur-md ">
+			<Section className="bg-cream/90 backdrop-blur-md p-4 py-section">
 				<h3 className="text-h3-mobile md:text-h3 font-semibold">
 					Browse by class
 				</h3>
@@ -131,7 +131,7 @@ const HomePage = () => {
 									<Link
 										key={cls.id}
 										to={`/classes/${cls.id}/notes`}
-										className="group relative flex flex-col bg-bg transition-colors duration-150 hover:bg-panel-2 has-focus-visible:outline-2 has-focus-visible:-outline-offset-4 has-:focus-visible:outline-fg max-sm:flex-row max-sm:items-center">
+										className="group relative transition-colors duration-150 hover:bg-panel-2 has-focus-visible:outline-2 has-focus-visible:-outline-offset-4 has-:focus-visible:outline-fg max-sm:flex-row max-sm:items-center">
 										<Card className="bg-cream">
 											<CardHeader className="flex items-center justify-between border-b border-border">
 												<CardTitle>
@@ -153,7 +153,7 @@ const HomePage = () => {
 				</div>
 			</Section>
 
-			<Section className="bg-forest">
+			<Section className="bg-forest p-4 py-section">
 				<div className="flex flex-wrap items-end justify-between gap-2">
 					<h3 className="text-h3-mobile md:text-h3 font-semibold text-cream">
 						Lesson Notes

@@ -11,7 +11,7 @@ const NoteCard = ({ note }: { note?: note }) => {
 	return (
 		<SkeletonRoot
 			loading={!note}
-			className="group relative flex flex-col bg-bg transition-colors duration-150 hover:bg-panel-2 has-focus-visible:outline-2 has-focus-visible:-outline-offset-4 has-:focus-visible:outline-fg max-sm:flex-row max-sm:items-center p-4 ring-1 ring-cream/30">
+			className="group relative transition-colors duration-150 hover:bg-panel-2 has-focus-visible:outline-2 has-focus-visible:-outline-offset-4 has-:focus-visible:outline-fg max-sm:flex-row max-sm:items-center p-4 ring-1 ring-cream/30">
 			{/* whole-card link: sits outside the slots so they can't clip it */}
 			{note && (
 				<Link

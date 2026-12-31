@@ -108,7 +108,7 @@ const Navigation = () => {
 				aria-label={openNavigation ? "Close menu" : "Open menu"}
 				aria-expanded={openNavigation}
 				aria-controls="mobile-navigation"
-				className="rounded-md size-9 md:size-12 cursor-pointer md:hidden grid place-items-center border-2 border-forest bg-cream text-forest hover:bg-forest hover:text-cream"
+				className="rounded-none size-9 md:size-12 cursor-pointer md:hidden grid place-items-center border-2 border-forest bg-cream text-forest hover:bg-forest hover:text-cream"
 				onClick={() => setOpenNavigation((prevValue) => !prevValue)}>
 				{openNavigation ? (
 					<X className="size-6" />

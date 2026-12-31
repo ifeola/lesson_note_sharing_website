@@ -17,11 +17,11 @@ const Hero = ({
 	isLoading?: boolean;
 }) => {
 	return (
-		<div className={`bg-forest w-full md:w-11/12 mx-auto p-4 ${className}`}>
+		<div className={`${className}`}>
 			<div
 				className="grid grid-cols-1 md:grid-cols-2 items-center gap-4 w-full"
 				aria-busy={isLoading}>
-				<div className="w-4/5">
+				<div className="">
 					{isLoading ? (
 						<div className="animate-pulse space-y-4">
 							<div className="h-4 w-20 rounded bg-cream/20" />
@@ -31,7 +31,7 @@ const Hero = ({
 					) : (
 						<>
 							{badge && <Badge content={badge} className="block text-gold" />}
-							<h1 className="text-4xl tracking-tighter text-balance max-lg:font-medium max-sm:px-4 sm:text-5xl lg:text-6xl xl:text-8xl leading-[1.03] text-cream text-trim mt-6 mb-4">
+							<h1 className="text-4xl tracking-tighter text-balance max-lg:font-medium sm:text-5xl lg:text-6xl xl:text-8xl leading-[1.03] text-cream text-trim mt-6 mb-2">
 								{title}
 							</h1>
 						</>
