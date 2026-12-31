@@ -6,20 +6,22 @@ const Hero = ({
 	copy,
 	badge,
 	children,
+	className,
 	isLoading = false,
 }: {
 	title?: string;
 	copy: string;
 	badge?: string;
 	children?: React.ReactNode;
+	className?: string;
 	isLoading?: boolean;
 }) => {
 	return (
-		<div className="hero bg-forest p-2 text-cream">
+		<div className={`bg-forest w-full md:w-11/12 mx-auto p-4 ${className}`}>
 			<div
-				className="border border-cream/30 rounded-sm p-4 md:px-10 md:py-6 grid grid-cols-1 md:grid-cols-2 items-center gap-4"
+				className="grid grid-cols-1 md:grid-cols-2 items-center gap-4 w-full"
 				aria-busy={isLoading}>
-				<div>
+				<div className="w-4/5">
 					{isLoading ? (
 						<div className="animate-pulse space-y-4">
 							<div className="h-4 w-20 rounded bg-cream/20" />
@@ -29,7 +31,7 @@ const Hero = ({
 					) : (
 						<>
 							{badge && <Badge content={badge} className="block text-gold" />}
-							<h1 className="text-[clamp(2.5rem,5vw,4.625rem)] leading-[1.03] text-cream text-trim mt-6 mb-4">
+							<h1 className="text-4xl tracking-tighter text-balance max-lg:font-medium max-sm:px-4 sm:text-5xl lg:text-6xl xl:text-8xl leading-[1.03] text-cream text-trim mt-6 mb-4">
 								{title}
 							</h1>
 						</>
@@ -37,7 +39,7 @@ const Hero = ({
 					{copy && <p className="text-copy text-cream/85">{copy}</p>}
 					{children}
 				</div>
-				<div className="bg-dots">
+				<div className="">
 					<img src={hero_img} alt="" className="max-w-full mx-auto" />
 				</div>
 			</div>

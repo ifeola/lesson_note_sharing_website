@@ -769,10 +769,10 @@
 
 /* Outlined card with hard shadow (Note details, Latest notes, table) */
 @utility panel {
-	background: var(--color-card);
+	background: var(--color-cream);
 	border: 2px solid var(--color-forest);
-	border-radius: var(--radius-md);
-	box-shadow: var(--shadow-hard);
+	/* border-radius: var(--radius-md); */
+	box-shadow: var(--shadow-hard-sm);
 }
 
 /* Hero banner with inset frame. Set bg + text colour per page:
@@ -796,7 +796,7 @@
 /* Dotted texture behind hero illustrations */
 @utility bg-dots {
 	background-image: radial-gradient(
-		color-mix(in oklab, var(--color-secondary) 30%, transparent) 1px,
+		color-mix(in oklab, var(--color-forest) 30%, transparent) 1px,
 		transparent 1px
 	);
 	background-size: 12px 12px;
@@ -812,7 +812,7 @@
 /* Button/chip that "presses" into its shadow. Pair with shadow-hard-sm */
 @utility pressable {
 	border: 2px solid var(--color-forest);
-	border-radius: var(--radius-md);
+	/* border-radius: var(--radius-md); */
 	transition-property: translate, box-shadow;
 
 	&:hover {
@@ -820,7 +820,7 @@
 		box-shadow: 0 0 0 0 var(--color-forest);
 	}
 	&:active {
-		translate: 3px 3px;
+		translate: 2px 2px;
 		box-shadow: 0 0 0 0 var(--color-forest);
 	}
 }

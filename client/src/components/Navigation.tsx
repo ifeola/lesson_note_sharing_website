@@ -40,7 +40,10 @@ const Navigation = () => {
 
 	return (
 		<nav className="flex items-center justify-between" aria-label="Main">
-			<Link to="/" className="flex items-center gap-4" onClick={closeNavigation}>
+			<Link
+				to="/"
+				className="flex items-center gap-4"
+				onClick={closeNavigation}>
 				<div className="size-9 md:size-12 panel text-forest grid place-items-center bg-cream">
 					<BookOpen className="size-6" />
 				</div>
@@ -55,14 +58,14 @@ const Navigation = () => {
 								to={item.to}
 								end={item.end}
 								className={({ isActive }) =>
-									`panel p-2.5 text-link font-sans flex items-center gap-2 transition-colors ${
+									`border-2 border-forest shadow-hard-sm p-2.5 font-sans flex items-center gap-2 transition-colors ${
 										isActive
 											? "text-cream bg-forest"
-											: "text-forest bg-background hover:bg-forest hover:text-cream"
+											: "text-forest bg-cream hover:bg-forest hover:text-cream"
 									}`
 								}>
 								<item.icon />
-								<span className="text-link font-semibold">{item.name}</span>
+								<span className="font-semibold">{item.name}</span>
 							</NavLink>
 						</li>
 					);
